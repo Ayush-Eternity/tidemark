@@ -4,7 +4,9 @@ A calm habit tracker. Self-initiated concept project (UI/UX design plus a workin
 
 - Screens: Welcome, Today, New habit, Progress, Settings
 - Data is saved in the visitor's browser (localStorage). No backend, accounts or sync.
-- Reminders are UI only; no real notifications.
+- Habits can be added, edited and deleted. Daily, Weekdays and Weekly (on the weekday created) schedules.
+- Reminder times are saved and shown; there are no real notifications.
+- Progress starts with sample history for the demo.
 
 ## Deploy on Cloudflare Pages
 1. Connect this repo in Cloudflare Pages.

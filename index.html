@@ -29,6 +29,7 @@ button{border:0;cursor:pointer;color:inherit;background:none}
 .nm{font-weight:600}.nt{font-size:13px;color:var(--mut)}
 .ring{transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
 nav{position:absolute;left:18px;right:18px;bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:26px;display:flex;padding:6px;box-shadow:0 8px 24px #0002}
+nav[hidden]{display:none}
 nav button{flex:1;padding:12px 0;border-radius:20px;font-size:13px;color:var(--mut);min-height:48px;transition:.25s}
 nav button.on{background:var(--glass);color:var(--ink);font-weight:600}
 input[type=text],input[type=time],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;color:var(--ink);margin-top:8px}
@@ -54,6 +55,10 @@ label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:1
 .breathe{animation:br 3.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.03)}}
 #toast{position:absolute;left:50%;top:20px;transform:translate(-50%,-80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;transition:.4s;z-index:9}
 #toast.show{transform:translate(-50%,0)}
+#screen.still *:not(.chk,.wave svg,.gl,.breathe){animation:none!important}
+.item{position:relative}.item .hab{padding-right:70px}
+.edit{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:48px;min-height:44px;font-size:13px;color:var(--mut)}
+.nm,.nt{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><nav id="nav" hidden></nav></div>
@@ -63,47 +68,67 @@ const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
 function seed(){const h=[{id:1,name:'Morning walk',note:'Ten minutes of daylight',c:COL[0]},{id:2,name:'Read 10 pages',note:'Before bed',c:COL[1]},{id:3,name:'Drink water',note:'A glass after waking',c:COL[2]}];
 const log={};for(let i=1;i<=34;i++){const a=[];h.forEach(x=>{if((i*7+x.id*3)%5!==0)a.push(x.id)});if(i!==1&&i%9!==0)log[f(ago(i))]=a;}
-return{welcomed:false,habits:h,log,p:{remind:true,streak:false,dark:false,tone:'Gentle'}}}
+return{welcomed:false,habits:h,log,p:{remind:true,streak:false,dark:null,tone:'Gentle'},v:2,sample:true}}
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
+if(S.v!==2){S.v=2;S.sample=true;if(!S.p.dark)S.p.dark=null;S.habits.forEach(h=>{if(h.id>1e12)h.created=f(new Date(h.id))})}
+S.habits.forEach(h=>{h.freq=h.freq||'Daily';h.time=h.time||'';h.created=h.created||''});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-let view=S.welcomed?'today':'welcome',N={name:'',c:COL[0],freq:'Daily',time:'08:00',note:''};
+const blank=()=>({id:null,name:'',c:COL[0],freq:'Daily',time:'08:00',note:''});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let view=S.welcomed?'today':'welcome',N=blank(),armed='';
 const $=s=>document.querySelector(s);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function go(v){view=v;render()}
-function theme(){document.documentElement.dataset.theme=S.p.dark?'dark':'light'}
+function go(v){if(v==='new'&&(view!=='new'||N.id))N=blank();view=v;armed='';render();$('#screen').scrollTop=0}
+const sys=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>S.p.dark??sys.matches;
+function theme(){document.documentElement.dataset.theme=isDark()?'dark':'light'}
+sys.addEventListener('change',theme);
+function due(d){const k=f(d),w=d.getDay();return S.habits.filter(h=>{if(h.created>k)return false;if(h.freq==='Weekdays')return w>0&&w<6;if(h.freq==='Weekly')return w===new Date((h.created||'2026-01-05')+'T12:00').getDay();return true})}
+const doneOn=d=>{const a=S.log[f(d)]||[];return due(d).filter(h=>a.includes(h.id)).length};
 function toggleH(id){const k=f(new Date()),a=S.log[k]=S.log[k]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render(true)}
-function ratio(d){const a=S.log[f(d)];return a?a.length/Math.max(S.habits.length,1):0}
-function streak(){let n=0;for(let i=1;i<60&&ratio(ago(i))>0;i++)n++;return n}
+function ratio(d){const t=due(d).length;return t?doneOn(d)/t:0}
+function streak(){let n=0;for(let i=0;i<365;i++){const d=ago(i);if(!due(d).length)continue;if(doneOn(d))n++;else if(i)break}return n}
 const welcome=()=>`<div class="rise" style="padding-top:60px"><h1>Small, steady,<br>always returning.</h1><p class="sub" style="max-width:260px">Tidemark is a quiet place for the habits you want to keep. A missed day is just a pause.</p></div>
 <div class="gl" style="width:60px;height:56px;background:var(--foam);right:50px;top:300px"></div><div class="gl" style="width:40px;height:38px;background:var(--glass);left:60px;top:360px;animation-delay:-2s"></div><div class="gl" style="width:28px;height:26px;background:var(--sand);right:120px;top:420px;animation-delay:-4s"></div>
 <div class="wave"><svg viewBox="0 0 800 300"><path d="M0 120Q100 70 200 120T400 120T600 120T800 120V300H0Z" fill="var(--glass)" opacity=".6"/><path d="M0 160Q100 110 200 160T400 160T600 160T800 160V300H0Z" fill="var(--foam)" opacity=".7"/></svg></div>
 <div style="position:absolute;left:22px;right:22px;bottom:40px"><button class="btn breathe" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
-function today(){const k=f(new Date()),d=S.log[k]||[],t=S.habits.length,n=d.length,C=276.5,off=C*(1-(t?n/t:0));
-const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-const m=n===t&&t?'All done. Rest well.':n?'Steady progress. That counts.':ratio(ago(1))===0?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
-return`<h1 class="rise">${g}</h1><p class="sub">${new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
-<div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${streak()} days in a row</p>`:''}</div></div>
-${S.habits.map((h,i)=>`<button class="card hab rise ${d.includes(h.id)?'done':''}" style="--c:${h.c};animation-delay:${.15+i*.07}s;width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span><span class="grow"><div class="nm">${h.name}</div><div class="nt">${h.note||''}</div></span></button>`).join('')}
-${t?'':'<p class="sub" style="margin-top:30px">No habits yet. Add your first one.</p>'}`}
-function newh(){return`<h1 class="rise">New habit</h1><p class="sub">Start small. Keep it kind.</p>
-<label>Name</label><input type="text" id="nm" value="${N.name}" placeholder="e.g. Stretch for 5 minutes" oninput="N.name=this.value">
-<label>Colour</label><div class="chips">${COL.map(c=>`<button class="sw ${N.c===c?'on':''}" style="background:${c}" aria-label="Colour ${c}" onclick="N.c='${c}';render(true)"></button>`).join('')}</div>
-<label>Frequency</label><div class="chips">${['Daily','Weekdays','Weekly'].map(x=>`<button class="chip ${N.freq===x?'on':''}" onclick="N.freq='${x}';render(true)">${x}</button>`).join('')}</div>
-<label>Gentle reminder</label><input type="time" value="${N.time}" oninput="N.time=this.value">
-<label>Your intention (optional)</label><textarea rows="2" placeholder="Why does this matter to you?" oninput="N.note=this.value">${N.note}</textarea>
-<button class="btn" style="margin-top:24px" onclick="addH()">Save habit</button>`}
-function addH(){const n=N.name.trim();if(!n){toast('Give your habit a name first');return}
-S.habits.push({id:Date.now(),name:n,note:N.note.trim()||N.freq,c:N.c});save();N={name:'',c:COL[0],freq:'Daily',time:'08:00',note:''};toast('Habit added. One small step at a time.');go('today')}
+const sched=h=>[h.freq==='Weekly'?'Weekly, '+new Date((h.created||'2026-01-05')+'T12:00').toLocaleDateString('en',{weekday:'long'}):h.freq,S.p.remind&&h.time].filter(Boolean).join(' · ');
+function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.habits.filter(h=>!list.includes(h)),t=list.length,n=doneOn(now),C=276.5,off=C*(1-(t?n/t:0));
+const hr=now.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+const m=!t?'Nothing due today.':n===t?'All done. Rest well.':n?'Steady progress. That counts.':due(ago(1)).length&&!doneOn(ago(1))?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
+const k=streak();
+const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
+return`<h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
+<div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
+${list.map((h,i)=>card(h,i,true)).join('')}
+${rest.length?'<label style="margin-top:26px">Not due today</label>'+rest.map((h,i)=>card(h,i,false)).join(''):''}
+${S.habits.length?'':'<p class="sub" style="margin-top:30px">No habits yet. Add your first one.</p>'}`}
+function newh(){return`<h1 class="rise">${N.id?'Edit habit':'New habit'}</h1><p class="sub">Start small. Keep it kind.</p>
+<label for="nm">Name</label><input type="text" id="nm" maxlength="60" value="${esc(N.name)}" placeholder="e.g. Stretch for 5 minutes" oninput="N.name=this.value">
+<label>Colour</label><div class="chips">${COL.map((c,i)=>`<button class="sw ${N.c===c?'on':''}" style="background:${c}" aria-label="${['Green','Blue','Amber','Rose'][i]}" aria-pressed="${N.c===c}" onclick="N.c='${c}';render(true)"></button>`).join('')}</div>
+<label>Frequency</label><div class="chips">${['Daily','Weekdays','Weekly'].map(x=>`<button class="chip ${N.freq===x?'on':''}" aria-pressed="${N.freq===x}" onclick="N.freq='${x}';render(true)">${x}</button>`).join('')}</div>
+<label for="tm">Gentle reminder (preview only, no notifications yet)</label><input type="time" id="tm" value="${esc(N.time)}" oninput="N.time=this.value">
+<label for="nt">Your intention (optional)</label><textarea id="nt" rows="2" maxlength="140" placeholder="Why does this matter to you?" oninput="N.note=this.value">${esc(N.note)}</textarea>
+<button class="btn" style="margin-top:24px" onclick="saveH()">${N.id?'Save changes':'Save habit'}</button>
+${N.id?`<button class="ghost" onclick="delH()">${armed==='del'?'Tap again to delete':'Delete habit'}</button><button class="ghost" style="padding-top:4px" onclick="go('today')">Cancel</button>`:''}`}
+function editH(id){N={...S.habits.find(h=>h.id===id)};view='new';armed='';render();$('#screen').scrollTop=0}
+function saveH(){const name=N.name.trim();if(!name){toast('Give your habit a name first');return}
+const data={name,note:N.note.trim(),c:N.c,freq:N.freq,time:N.time},isNew=!N.id;
+if(isNew)S.habits.push({id:Date.now(),created:f(new Date()),...data});else Object.assign(S.habits.find(h=>h.id===N.id),data);
+save();N=blank();toast(isNew?'Habit added. One small step at a time.':'Changes saved.');go('today')}
+function delH(){if(armed!=='del'){armed='del';render(true);return}S.habits=S.habits.filter(h=>h.id!==N.id);save();N=blank();toast('Habit deleted.');go('today')}
+function reset(){if(armed!=='reset'){armed='reset';render(true);return}try{localStorage.removeItem(K)}catch(e){}S=seed();S.habits.forEach(h=>Object.assign(h,{freq:'Daily',time:'',created:''}));theme();go('welcome')}
 function progress(){const days=[...Array(7)].map((_,i)=>ago(6-i));let act=0;for(let i=0;i<30;i++)if(ratio(ago(i))>0)act++;
-return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>
+const note=S.sample?'<p class="sub">Includes sample history for this demo.</p>':'';
+return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>${note}
 <div class="card rise" style="margin-top:20px"><h2>This week</h2><div class="bars">${days.map((d,i)=>`<div class="bar" style="height:${Math.max(ratio(d),.05)*100}%;animation-delay:${i*.08}s"></div>`).join('')}</div><div style="display:flex">${days.map(d=>`<div class="bl">${d.toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.1s"><h2>Last 5 weeks</h2><div class="grid">${[...Array(35)].map((_,i)=>{const r=ratio(ago(34-i));return`<div class="cell" style="animation-delay:${i*.02}s;background:${r?'var(--foam)':'var(--line)'};opacity:${r?.35+r*.65:1}"></div>`}).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.2s"><div class="nm">${act} of the last 30 days</div><div class="nt">You showed up. That’s what builds a tide.</div></div>`}
 function settings(){const p=S.p,T=(k,l,s)=>`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">${l}</div><div class="nt">${s}</div></div><button class="tg ${p[k]?'on':''}" role="switch" aria-checked="${!!p[k]}" aria-label="${l}" onclick="S.p.${k}=!S.p.${k};save();theme();render(true)"></button></div>`;
-return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remind','Reminders','A soft nudge at your chosen times')}${T('streak','Show streak counts','Off by default, no pressure')}${T('dark','Dark appearance','Easy on the eyes at night')}
+return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remind','Reminders','Show reminder times. No notifications yet')}${T('streak','Show streak counts','Off by default, no pressure')}${`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">Dark appearance</div><div class="nt">${p.dark===null?'Following your device':'Easy on the eyes at night'}</div></div><button class="tg ${isDark()?'on':''}" role="switch" aria-checked="${isDark()}" aria-label="Dark appearance" onclick="S.p.dark=!isDark();save();theme();render(true)"></button></div>`}${''}
 <label>Notification tone</label><div class="chips">${['Gentle','Quiet','Cheerful'].map(x=>`<button class="chip ${p.tone===x?'on':''}" onclick="S.p.tone='${x}';save();render(true)">${x}</button>`).join('')}</div>
-<button class="ghost" style="margin-top:28px" onclick="if(confirm('Reset all Tidemark data on this device?')){try{localStorage.removeItem(K)}catch(e){}location.reload()}">Reset demo data</button>`}
-function render(){const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
+<button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
+function render(still){$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
 nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
 theme();render();
 </script></body></html>
