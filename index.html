@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidemark</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E7;--card:#FFFCF6;--ink:#1F4E5F;--mut:#5E7F8A;--foam:#A8D5BA;--sand:#E8D9B8;--glass:#BFD9E6;--line:#E4DCCB;--out:#EDE6D6;box-sizing:border-box}
+:root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}}
+*{box-sizing:border-box;margin:0;font-family:'DM Sans',system-ui,sans-serif}
+html,body{height:100%}body{background:var(--out);display:grid;place-items:center;color:var(--ink)}
+#app{width:390px;height:844px;max-width:100%;max-height:100%;background:var(--bg);position:relative;overflow:hidden;border-radius:28px;box-shadow:0 20px 60px #0003}
+@media(max-width:430px){#app{border-radius:0;width:100%;height:100%}}
+#screen{height:100%;overflow-y:auto;padding:56px 22px 110px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}h1{font-size:30px;line-height:1.15}h2{font-size:22px}
+.sub{color:var(--mut);font-size:14px;margin-top:6px}
+.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.rise{animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+button{border:0;cursor:pointer;color:inherit;background:none}
+.btn{background:var(--ink);color:var(--bg);border-radius:16px;padding:16px;width:100%;font-weight:600;font-size:16px;min-height:48px}
+:root[data-theme=dark] .btn{background:var(--foam);color:#12262D}
+.ghost{color:var(--mut);padding:14px;width:100%;font-size:14px}
+.row{display:flex;align-items:center;gap:14px}.grow{flex:1}
+.hab{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;transition:.25s;flex:none}
+.done .chk{background:var(--c);animation:pop .35s}.done .chk:after{content:'✓';color:#12262D;font-weight:700}
+.done .nm{opacity:.55;text-decoration:line-through}
+@keyframes pop{50%{transform:scale(1.2)}}
+.nm{font-weight:600}.nt{font-size:13px;color:var(--mut)}
+.ring{transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
+nav{position:absolute;left:18px;right:18px;bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:26px;display:flex;padding:6px;box-shadow:0 8px 24px #0002}
+nav button{flex:1;padding:12px 0;border-radius:20px;font-size:13px;color:var(--mut);min-height:48px;transition:.25s}
+nav button.on{background:var(--glass);color:var(--ink);font-weight:600}
+input[type=text],input[type=time],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;color:var(--ink);margin-top:8px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:44px}
+.chip.on{background:var(--foam);color:#12262D;border-color:var(--foam)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink)}
+.bars{display:flex;gap:10px;align-items:flex-end;height:120px;margin-top:14px}
+.bar{flex:1;background:var(--foam);border-radius:10px;transform-origin:bottom;animation:grow .8s both;min-height:6px}
+@keyframes grow{from{transform:scaleY(0)}}
+.bl{flex:1;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cell{aspect-ratio:1;border-radius:8px;background:var(--line);animation:fade .8s both}
+@keyframes fade{from{opacity:0}}
+.tg{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:.25s;flex:none}
+.tg:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);transition:.25s;box-shadow:0 1px 4px #0003}
+.tg.on{background:var(--foam)}.tg.on:after{left:25px}
+.wave{position:absolute;left:0;right:0;bottom:0;height:300px;overflow:hidden}
+.wave svg{width:200%;animation:drift 12s linear infinite}@keyframes drift{to{transform:translateX(-50%)}}
+.gl{position:absolute;border-radius:40% 60% 55% 45%;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.breathe{animation:br 3.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.03)}}
+#toast{position:absolute;left:50%;top:20px;transform:translate(-50%,-80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;transition:.4s;z-index:9}
+#toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><div id="toast" role="status"></div><div id="screen"></div><nav id="nav" hidden></nav></div>
+<script>
+const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
+const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+function seed(){const h=[{id:1,name:'Morning walk',note:'Ten minutes of daylight',c:COL[0]},{id:2,name:'Read 10 pages',note:'Before bed',c:COL[1]},{id:3,name:'Drink water',note:'A glass after waking',c:COL[2]}];
+const log={};for(let i=1;i<=34;i++){const a=[];h.forEach(x=>{if((i*7+x.id*3)%5!==0)a.push(x.id)});if(i!==1&&i%9!==0)log[f(ago(i))]=a;}
+return{welcomed:false,habits:h,log,p:{remind:true,streak:false,dark:false,tone:'Gentle'}}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let view=S.welcomed?'today':'welcome',N={name:'',c:COL[0],freq:'Daily',time:'08:00',note:''};
+const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function go(v){view=v;render()}
+function theme(){document.documentElement.dataset.theme=S.p.dark?'dark':'light'}
+function toggleH(id){const k=f(new Date()),a=S.log[k]=S.log[k]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render(true)}
+function ratio(d){const a=S.log[f(d)];return a?a.length/Math.max(S.habits.length,1):0}
+function streak(){let n=0;for(let i=1;i<60&&ratio(ago(i))>0;i++)n++;return n}
+const welcome=()=>`<div class="rise" style="padding-top:60px"><h1>Small, steady,<br>always returning.</h1><p class="sub" style="max-width:260px">Tidemark is a quiet place for the habits you want to keep. A missed day is just a pause.</p></div>
+<div class="gl" style="width:60px;height:56px;background:var(--foam);right:50px;top:300px"></div><div class="gl" style="width:40px;height:38px;background:var(--glass);left:60px;top:360px;animation-delay:-2s"></div><div class="gl" style="width:28px;height:26px;background:var(--sand);right:120px;top:420px;animation-delay:-4s"></div>
+<div class="wave"><svg viewBox="0 0 800 300"><path d="M0 120Q100 70 200 120T400 120T600 120T800 120V300H0Z" fill="var(--glass)" opacity=".6"/><path d="M0 160Q100 110 200 160T400 160T600 160T800 160V300H0Z" fill="var(--foam)" opacity=".7"/></svg></div>
+<div style="position:absolute;left:22px;right:22px;bottom:40px"><button class="btn breathe" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
+function today(){const k=f(new Date()),d=S.log[k]||[],t=S.habits.length,n=d.length,C=276.5,off=C*(1-(t?n/t:0));
+const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+const m=n===t&&t?'All done. Rest well.':n?'Steady progress. That counts.':ratio(ago(1))===0?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
+return`<h1 class="rise">${g}</h1><p class="sub">${new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
+<div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${streak()} days in a row</p>`:''}</div></div>
+${S.habits.map((h,i)=>`<button class="card hab rise ${d.includes(h.id)?'done':''}" style="--c:${h.c};animation-delay:${.15+i*.07}s;width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span><span class="grow"><div class="nm">${h.name}</div><div class="nt">${h.note||''}</div></span></button>`).join('')}
+${t?'':'<p class="sub" style="margin-top:30px">No habits yet. Add your first one.</p>'}`}
+function newh(){return`<h1 class="rise">New habit</h1><p class="sub">Start small. Keep it kind.</p>
+<label>Name</label><input type="text" id="nm" value="${N.name}" placeholder="e.g. Stretch for 5 minutes" oninput="N.name=this.value">
+<label>Colour</label><div class="chips">${COL.map(c=>`<button class="sw ${N.c===c?'on':''}" style="background:${c}" aria-label="Colour ${c}" onclick="N.c='${c}';render(true)"></button>`).join('')}</div>
+<label>Frequency</label><div class="chips">${['Daily','Weekdays','Weekly'].map(x=>`<button class="chip ${N.freq===x?'on':''}" onclick="N.freq='${x}';render(true)">${x}</button>`).join('')}</div>
+<label>Gentle reminder</label><input type="time" value="${N.time}" oninput="N.time=this.value">
+<label>Your intention (optional)</label><textarea rows="2" placeholder="Why does this matter to you?" oninput="N.note=this.value">${N.note}</textarea>
+<button class="btn" style="margin-top:24px" onclick="addH()">Save habit</button>`}
+function addH(){const n=N.name.trim();if(!n){toast('Give your habit a name first');return}
+S.habits.push({id:Date.now(),name:n,note:N.note.trim()||N.freq,c:N.c});save();N={name:'',c:COL[0],freq:'Daily',time:'08:00',note:''};toast('Habit added. One small step at a time.');go('today')}
+function progress(){const days=[...Array(7)].map((_,i)=>ago(6-i));let act=0;for(let i=0;i<30;i++)if(ratio(ago(i))>0)act++;
+return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>
+<div class="card rise" style="margin-top:20px"><h2>This week</h2><div class="bars">${days.map((d,i)=>`<div class="bar" style="height:${Math.max(ratio(d),.05)*100}%;animation-delay:${i*.08}s"></div>`).join('')}</div><div style="display:flex">${days.map(d=>`<div class="bl">${d.toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('')}</div></div>
+<div class="card rise" style="margin-top:14px;animation-delay:.1s"><h2>Last 5 weeks</h2><div class="grid">${[...Array(35)].map((_,i)=>{const r=ratio(ago(34-i));return`<div class="cell" style="animation-delay:${i*.02}s;background:${r?'var(--foam)':'var(--line)'};opacity:${r?.35+r*.65:1}"></div>`}).join('')}</div></div>
+<div class="card rise" style="margin-top:14px;animation-delay:.2s"><div class="nm">${act} of the last 30 days</div><div class="nt">You showed up. That’s what builds a tide.</div></div>`}
+function settings(){const p=S.p,T=(k,l,s)=>`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">${l}</div><div class="nt">${s}</div></div><button class="tg ${p[k]?'on':''}" role="switch" aria-checked="${!!p[k]}" aria-label="${l}" onclick="S.p.${k}=!S.p.${k};save();theme();render(true)"></button></div>`;
+return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remind','Reminders','A soft nudge at your chosen times')}${T('streak','Show streak counts','Off by default, no pressure')}${T('dark','Dark appearance','Easy on the eyes at night')}
+<label>Notification tone</label><div class="chips">${['Gentle','Quiet','Cheerful'].map(x=>`<button class="chip ${p.tone===x?'on':''}" onclick="S.p.tone='${x}';save();render(true)">${x}</button>`).join('')}</div>
+<button class="ghost" style="margin-top:28px" onclick="if(confirm('Reset all Tidemark data on this device?')){try{localStorage.removeItem(K)}catch(e){}location.reload()}">Reset demo data</button>`}
+function render(){const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
+nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+theme();render();
+</script></body></html>

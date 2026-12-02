@@ -1,2 +1,14 @@
-# tidemark
-Tidemark – calm habit tracker concept app (front-end, localStorage)
+# Tidemark
+
+A calm habit tracker. Self-initiated concept project (UI/UX design plus a working front-end).
+
+- Screens: Welcome, Today, New habit, Progress, Settings
+- Data is saved in the visitor's browser (localStorage). No backend, accounts or sync.
+- Reminders are UI only; no real notifications.
+
+## Deploy on Cloudflare Pages
+1. Connect this repo in Cloudflare Pages.
+2. Build command: none. Output directory: `/`.
+3. Optional: add a custom subdomain.
+
+Designed by Ayush. Front-end built with AI assistance.
