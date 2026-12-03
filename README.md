@@ -2,13 +2,27 @@
 
 A calm habit tracker. Self-initiated concept project (UI/UX design plus a working front-end).
 
-- Hope moments: 12 original SVG artworks with short lines (`hope.js`), shown on opening, on return after 10 minutes away, and on a hope break. Gallery under Progress.
-- Row on: the boat artwork by Ayush, animated (`voyage.js`, drawn with B-spline curves and single-stroke vector lettering), shown on opening.
-- Screens: Welcome, Today, New habit, Progress, Settings
-- Data is saved in the visitor's browser (localStorage). No backend, accounts or sync.
-- Habits can be added, edited and deleted. Daily, Weekdays and Weekly (on the weekday created) schedules.
-- Reminder times are saved and shown; there are no real notifications.
-- Progress starts with sample history for the demo.
+## What it does
+- Track habits as done/not done, count, amount or time, with Minimum, Usual and More targets.
+- Schedules: every day, chosen days, times a week, times a month. Optional cue, icon, category.
+- Log today or any of the last 7 days. Rest, Skip, notes and undo.
+- Habit detail with history; pause, duplicate, archive, restore.
+- Busy day mode and a gentle way back after a break.
+- Progress counted only against planned days. No streaks.
+- English, Hindi and Spanish. Theme, accent, text size, reduced motion.
+- CSV export, JSON backup and restore, delete all.
+- Hope moments (`hope.js`) and the animated boat scene (`voyage.js`).
+
+## Limits
+- Data stays in the browser (localStorage). No backend, accounts or sync.
+- Reminder settings are saved; no real notifications are sent.
+- Integrations are listed as "Coming later" only.
+
+## Files
+`index.html`, `v4.css`, `app.js`, `i18n.js`, `i18n-v4.js`, `hope.js`, `voyage.js`, `voyage-v4.js`
+
+## Test
+`python3 test.py` (needs Playwright). Set `SHOTS=<folder>` to save screenshots.
 
 ## Deploy on Cloudflare Pages
 1. Connect this repo in Cloudflare Pages.
