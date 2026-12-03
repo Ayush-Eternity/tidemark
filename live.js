@@ -39,3 +39,27 @@ v.gl.uniform4f(v.crop,(1-sx)/2,(1-sy)*ART[v.i][3],sx,sy);v.gl.uniform1f(v.t,stil
 requestAnimationFrame(frame)}
 const scan=()=>document.querySelectorAll('img.live:not([data-on])').forEach(img=>{img.dataset.on=1;img.decode().then(()=>img.isConnected&&start(img)).catch(()=>{})});
 new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});scan();requestAnimationFrame(frame)})();
+
+// ---- Brief alignment, round 2 (loaded last, so a problem here cannot stop the app) ----
+// Welcome: secondary option reads "I already have an account" (restores a backup; there is no server account).
+// Settings > Account: optional email address (kept on this device) and a Log out button (back to Welcome, data kept).
+(()=>{try{
+const X={
+w_have:['I already have an account','मेरा पहले से खाता है','Ya tengo una cuenta'],
+w_have_s:['Tidemark keeps data on your device. Restore from a backup file.','Tidemark डेटा आपके डिवाइस पर रखता है। बैकअप फ़ाइल से वापस लाएँ।','Tidemark guarda los datos en tu dispositivo. Recupera desde una copia de seguridad.'],
+em_l:['Email address (optional)','ईमेल पता (वैकल्पिक)','Correo electrónico (opcional)'],
+em_ph:['you@example.com','you@example.com','tu@ejemplo.com'],
+acc_note:['Your name and email stay on this device. Tidemark has no sign-in, so nothing is sent anywhere.','आपका नाम और ईमेल इसी डिवाइस पर रहते हैं। Tidemark में साइन-इन नहीं है, इसलिए कुछ भी कहीं नहीं भेजा जाता।','Tu nombre y tu correo se quedan en este dispositivo. Tidemark no tiene inicio de sesión, así que no se envía nada.'],
+s_out:['Log out','लॉग आउट','Cerrar sesión'],
+s_out_s:['Returns to the welcome screen. Your habits stay on this device.','स्वागत स्क्रीन पर लौटता है। आपकी आदतें इसी डिवाइस पर रहती हैं।','Vuelve a la pantalla de inicio. Tus hábitos se quedan en este dispositivo.']
+};
+for(const k in X){L.en[k]=X[k][0];L.hi[k]=X[k][1];L.es[k]=X[k][2]}
+window.logout=()=>{S.welcomed=false;save();go('welcome')};
+const base=settings;
+settings=function(){let h=base();
+const note='<p class="nt" style="margin-top:8px">'+t('acc_note'),erase='<button class="ghost left danger"';
+const email='<label for="em">'+t('em_l')+'</label><input type="text" inputmode="email" id="em" maxlength="80" autocomplete="email" value="'+esc(S.email||'')+'" placeholder="'+esc(t('em_ph'))+'" onchange="S.email=this.value.trim().slice(0,80);save()">';
+const out='<button class="ghost left" onclick="logout()">'+t('s_out')+'</button><p class="nt">'+t('s_out_s')+'</p>';
+return h.replace(note,email+note).replace(erase,out+erase)};
+render(true)
+}catch(e){console.warn(e)}})();
