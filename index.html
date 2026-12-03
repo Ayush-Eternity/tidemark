@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidemark</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Patrick+Hand&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&family=Patrick+Hand&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF7E9;--card:#FFFDF8;--ink:#17495C;--mut:#52747F;--foam:#8FD0C4;--sand:#FFD98A;--glass:#BDE4EE;--line:#F0E2C8;--out:#CDE9EC;box-sizing:border-box}
 :root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
@@ -151,7 +151,38 @@ input[type=text],input[type=time],textarea{border:0;border-radius:26px 20px 28px
 .cur{stroke-width:2.2;opacity:.34;stroke-dasharray:90 170 40 200;animation-name:cur2k;animation-timing-function:linear;animation-iteration-count:infinite}@keyframes cur2k{to{stroke-dashoffset:-500}}
 #bt{animation:rowb 4s cubic-bezier(.45,0,.55,1) infinite}.oarL{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.oarR{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.ripl{animation-duration:4s}
 @media(prefers-reduced-motion:reduce){.ink{stroke-dashoffset:0;opacity:1}}
+
+/* editorial storybook theme */
+:root,:root[data-theme=light]{--bg:#FBF6EC;--card:#FFFDF7;--ink:#14213A;--mut:#626875;--foam:#B65334;--glass:#EFE6D8;--sand:#E5C9A8;--line:#E8DECD;--out:#E9E1D3}
+:root[data-theme=dark]{--bg:#111D33;--card:#1B2943;--ink:#F6EFE0;--mut:#B5BDCD;--foam:#E08763;--glass:#293a59;--line:#2E3F5E;--out:#0B1324}
+body,button,input,textarea{font-family:Figtree,system-ui,sans-serif}
+#screen,:root[data-theme=dark] #screen{background:var(--bg);padding-top:26px}
+h1,h2,#m h2,.row-on{font-family:'EB Garamond',Garamond,Georgia,serif;font-weight:500;letter-spacing:-.012em}
+h1{font-size:40px;line-height:1.02}h2{font-size:22px}
+.brand{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.34em;margin-bottom:20px}.brand i{width:1px;height:23px;background:var(--foam);transform:rotate(22deg)}
+img.paint{width:100%;height:100%;object-fit:cover;display:block}
+.welcome-art{height:420px;margin:14px -22px 0}
+.hero,#screen .hero{display:block;width:100%;height:228px;margin:18px 0 6px;border-radius:14px;box-shadow:0 16px 30px #3b2a1a2e;-webkit-mask:none;mask:none}
+.hero span{left:12px;bottom:12px;border-radius:99px;background:#FBF6ECf2;color:#14213A}
+.row-on{font-size:19px;font-style:italic;color:var(--foam)}
+#screen>.card.row{padding:16px 0 4px}.ring{stroke:var(--foam)}
+.item .card.hab{padding:13px 66px 13px 0;border-bottom:1px solid var(--line)}
+.thm{width:54px;height:70px;flex:none;border-radius:8px;overflow:hidden;box-shadow:0 5px 12px #3b2a1a2b}
+.nm{font-family:'EB Garamond',Georgia,serif;font-size:19px;font-weight:500}
+.chk{border-radius:50%;order:3;width:27px;height:27px;flex:none}
+.btn,:root[data-theme=dark] .btn,#m .btn{background:var(--foam)!important;color:#FFF8EE!important;border-radius:99px;box-shadow:0 8px 18px #b6533438}
+input[type=text],input[type=time],textarea{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.chip{border-radius:99px;background:var(--glass)}.chip.on{background:var(--foam);color:#fff}
+.card.rise,#screen>.card{border-radius:14px}
+nav{border-radius:0;left:0!important;right:0!important;bottom:0!important;background:var(--bg);border-top:1px solid var(--line);box-shadow:none;backdrop-filter:none}
+nav button,nav button.on{background:none!important;border-radius:0;font-size:12px}nav button.on{color:var(--foam)!important}
+nav svg{display:block;margin:0 auto 4px}
+#m:not(.voy){background:var(--bg);color:var(--ink)}
+.stage:before{display:none}.frame{inset:0;border-radius:3px;box-shadow:none;filter:url(#torn)}
+#m h2{font-size:31px;font-style:normal;line-height:1.1}.kick{font-family:Figtree,sans-serif;letter-spacing:.3em;color:var(--mut)}
+.gal{gap:12px}.thumb{border-radius:8px;box-shadow:0 7px 15px #3b2a1a2e}.orb{background:var(--foam)}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
 <script src="voyage.js"></script>
@@ -195,8 +226,8 @@ function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.h
 const hr=now.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
 const m=!t?'Nothing due today.':n===t?'All done. Rest well.':n?'Steady progress. That counts.':due(ago(1)).length&&!doneOn(ago(1))?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
 const k=streak();
-const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
-return`<h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
+const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="thm">${art([1,4,2,7,5,3][S.habits.indexOf(h)%6],true)}</span><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
+return`<div class="brand">TIDE<i></i>MARK</div><h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
 <div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
 <button class="row-on" onclick="voyage()">Row for a quiet minute</button>
 <button class="hero rise" onclick="moment('break')" aria-label="Take a hope break">${art((new Date().getDate())%ART.length)}<span>Take a hope break</span></button>
@@ -231,5 +262,8 @@ return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remin
 <button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
 function render(still){if(!still){const q=$('#screen');q.classList.remove('nv');void q.offsetWidth;q.classList.add('nv')}$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
 nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
-theme();render();voyage();
+const ICON=['M4 11 12 4l8 7v9h-5v-6H9v6H4Z','M12 5v14M5 12h14','M5 20V11M12 20V4M19 20v-6','M5 5h5v5H5ZM14 5h5v5h-5ZM5 14h5v5H5ZM14 14h5v5h-5Z'];
+const icons=()=>document.querySelectorAll('nav button').forEach((b,i)=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[i%4]}"/></svg>`)});
+new MutationObserver(icons).observe(document.querySelector('nav'),{childList:true,subtree:true});
+theme();render();icons();voyage();
 </script></body></html>
