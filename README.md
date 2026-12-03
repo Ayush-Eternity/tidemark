@@ -1,16 +1,38 @@
 # Tidemark
 
-A calm habit tracker. Self-initiated concept project (UI/UX design plus a working front-end).
+A calm habit tracker. **Fictional concept project**, self-initiated (UI/UX design plus a working front-end). Tidemark is not a real product or company.
+
+## The five brief screens
+1. **Welcome**: logo, "Small steps. Steady progress.", Get started, and "I already use Tidemark" (restore from a backup; there are no accounts).
+2. **Today**: "Good morning, Alex", date, tide progress with "2 of 5 habits completed", five sample habits, add a habit, bottom navigation.
+3. **Create a habit**: name, category (Health, Fitness, Learning, Mindfulness, Personal growth), tracking, goal, frequency (every day, specific days, custom schedule), reminder, Save habit and Cancel, inline validation.
+4. **Your progress**: weekly bars, completed this week, weekly completion, active days this month (no streaks), most consistent habit, per-habit meters, 5-week calendar, recent activity.
+5. **Settings**: Account (name, erase my data), Preferences (language, theme, accent, text size, motion), Reminders, Routine, Privacy and data, About (help, privacy policy, terms).
+
+Flows: Welcome → Get started → Today; Today → Add → Save habit → Today → Progress.
+
+## Design system
+| Role | Colour | HEX |
+|---|---|---|
+| Background | Paper | `#FBF7EF` |
+| Text | Ink | `#1F2A37` |
+| Primary | Terracotta | `#A94B31` (white text 5.4:1) |
+| Secondary | Sea | `#2E6F7A` |
+| Accent / selected | Sun | `#EDC25E` (ink text 8.6:1) |
+
+- Type: Newsreader (headings) and Atkinson Hyperlegible Next (interface). Hindi adds Noto Serif/Sans Devanagari for the script.
+- Spacing: 8-point grid (8, 16, 24, 32, 40). Tokens in `brief.css`.
+- Accessibility: completion shown by check mark and fill, not colour alone; 44 px+ tap targets; inline form errors with `aria-invalid`.
 
 ## What it does
 - Track habits as done/not done, count, amount or time, with Minimum, Usual and More targets.
-- Schedules: every day, chosen days, times a week, times a month. Optional cue, icon, category.
+- Schedules: every day, specific days, or a custom number of times a week or month. Optional cue, icon, category.
 - Log today or any of the last 7 days. Rest, Skip, notes and undo.
 - Habit detail with history; pause, duplicate, archive, restore.
 - Busy day mode and a gentle way back after a break.
 - Progress counted only against planned days. No streaks.
 - English, Hindi and Spanish. Theme, accent, text size, reduced motion.
-- CSV export, JSON backup and restore, delete all.
+- CSV export, JSON backup and restore, erase my data.
 - Hope moments: six paintings by Ayush (`hope.js`, `art/`) with gentle motion (`live.js`), and the animated boat scene (`voyage.js`).
 
 ## Limits
@@ -19,14 +41,12 @@ A calm habit tracker. Self-initiated concept project (UI/UX design plus a workin
 - Integrations are listed as "Coming later" only.
 
 ## Files
-`index.html`, `v4.css`, `type.css`, `live.js`, `art/`, `app.js`, `i18n.js`, `i18n-v4.js`, `hope.js`, `voyage.js`, `voyage-v4.js`
+`index.html`, `v4.css`, `design.css`, `type.css`, `brief.css`, `i18n-brief.js`, `live.js`, `art/`, `app.js`, `i18n.js`, `i18n-v4.js`, `hope.js`, `voyage.js`, `voyage-v4.js`
 
 ## Test
 `python3 test.py` (needs Playwright). Set `SHOTS=<folder>` to save screenshots.
 
-## Deploy on Cloudflare Pages
-1. Connect this repo in Cloudflare Pages.
-2. Build command: none. Output directory: `/`.
-3. Optional: add a custom subdomain.
+## Deploy
+Published with GitHub Pages from `main` (no build step). Any static host works: output directory `/`.
 
 Designed by Ayush. Front-end built with AI assistance.
