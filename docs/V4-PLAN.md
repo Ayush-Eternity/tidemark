@@ -1,18 +1,18 @@
 # Tidemark v4 status
 
-Branch: `v4-features`. `main` stays on v3 until the pull request is merged.
+v4 is merged into `main` (PR #5). GitHub Pages is on for `main` (root), so the app is served at https://ayush-eternity.github.io/tidemark/
 
-Built and tested (86 automated checks, screenshots reviewed): the 20 features, streak removal, translated "Step ashore", v2/v3 data upgrade, Hindi and Spanish wording.
+Built and tested: the 20 features, streak removal, translated "Step ashore", v2/v3 data upgrade, Hindi and Spanish wording. All 86 automated checks pass (`python3 test.py`, run on a Mac against the final code, `errors: none`).
 
-## Changed after the 86-check run (not yet re-tested)
-- Today screen: the "Row for a quiet minute" link and the hope-moment artwork now sit below the habit cards, so habits are visible on a 390x844 phone without scrolling past the artwork.
+Also done after the first test run, and covered by that final 86/86 run:
+- Today screen: the "Row for a quiet minute" link and the hope-moment artwork sit below the habit cards, so habits are visible on a 390x844 phone without scrolling past the artwork.
 - Singular wording: "1 page", "1 glass", "1 session", "Once a week", "Once a month" (English, Hindi, Spanish).
 - A milestone moment no longer hides Undo: the Undo toast appears when the moment is closed.
 
+Checked by hand in a desktop browser: Today screen, Hindi and Spanish.
+
 ## Open
-- Run `python3 test.py` and `SHOTS=<folder> python3 test.py` against these changes. Tests that scroll to or click the row link or the artwork should still pass, but this has not been run.
+- Test on a real phone, with the real fonts.
 - Export has been tested in a normal browser, not inside the Claude preview.
-- Hindi and Spanish wording has not been checked by a native speaker.
-- Screenshots were taken with web fonts blocked; check the real fonts on a device.
-- The live preview artifact still shows the build from before these three changes.
-- GitHub Pages is not confirmed on for `main`.
+- The Claude live preview artifact still shows the build from before these three changes.
+- Hindi and Spanish wording has been looked over by the owner but not by a second native speaker.
