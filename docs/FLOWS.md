@@ -2,18 +2,18 @@
 
 Both flows run in the live app. Diagrams render on GitHub.
 
-## Flow 1: first run
+## Flow 1: getting started
 
 ```mermaid
 flowchart LR
   A["Opening scene (boat)"] -->|"Step ashore"| B["01 Welcome"]
   B -->|"Get started"| C["02 Today (5 sample habits)"]
-  B -->|"I already use Tidemark"| R["Restore from backup"]
+  B -->|"I already have an account"| R["Restore from backup file"]
   R --> C
   C -->|"Tap a habit"| D["Habit logged, tide fills"]
 ```
 
-## Flow 2: add a habit
+## Flow 2: creating and tracking a habit
 
 ```mermaid
 flowchart LR
@@ -24,4 +24,5 @@ flowchart LR
   E -->|"Save habit"| C2["02 Today (new habit listed)"]
   C2 -->|"Progress tab"| P["04 Your progress"]
   P -->|"Settings tab"| S["05 Settings"]
+  S -->|"Log out"| B["01 Welcome"]
 ```

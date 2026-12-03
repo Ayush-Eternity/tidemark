@@ -19,7 +19,7 @@ with sync_playwright() as p:
     def seen(x): return pg.locator(f'#screen >> text={x}').count()>0
     pg.goto(U)
     ok('voyage opens on load',pg.locator('#m.voy').is_visible());pg.click('#mc')
-    ok('welcome: logo, brief headline, get started, restore',pg.locator('.logo svg').count()==1 and seen('Small steps. Steady progress.') and seen('Build better routines, one day at a time. Make progress at your own pace.') and seen('Get started') and seen('I already use Tidemark'));shot('welcome')
+    ok('welcome: logo, brief headline, get started, existing account',pg.locator('.logo svg').count()==1 and seen('Small steps. Steady progress.') and seen('Build better routines, one day at a time. Make progress at your own pace.') and seen('Get started') and seen('I already have an account'));shot('welcome')
     pg.click('#go')
     ok('5 brief habit cards',pg.locator('.item').count()==5 and all(item(n).count()==1 for n in ['Drink 2 litres of water','Read for 20 minutes','Walk for 30 minutes','Journal for 10 minutes','Meditate for 5 minutes']))
     ok('greeting with name',pg.locator('h1').inner_text().endswith(', Alex'))
@@ -116,6 +116,10 @@ with sync_playwright() as p:
     ok('settings sections',all(pg.locator('h2.sec',has_text=x).count()==1 for x in ['Account','Preferences','Reminders','Privacy and data','About']))
     ok('fictional concept label',seen('Tidemark is a fictional concept project'))
     pg.fill('#pn','Sam');pg.locator('#pn').press('Tab');nav(0);ok('name drives greeting',pg.locator('h1').inner_text().endswith(', Sam'));nav(3)
+    ok('email field and log out in account',pg.locator('#em').count()==1 and pg.locator('.ghost.left',has_text='Log out').count()==1)
+    pg.fill('#em','sam@example.com');pg.locator('#em').press('Tab');ok('email kept on device',ev('S.email')=='sam@example.com')
+    pg.locator('.ghost.left',has_text='Log out').click();ok('log out returns to welcome',seen('Small steps. Steady progress.') and not pg.locator('nav').is_visible())
+    pg.click('#go');ok('log back in keeps habits and name',pg.locator('.item').count()>=5 and pg.locator('h1').inner_text().endswith(', Sam'));nav(3)
     for k in ['Help and support','Privacy policy','Terms and conditions']:
         pg.click(f'.link:has-text("{k}")');ok(f'page {k}',pg.locator('h1').inner_text()==k and pg.locator('.pg p').count()>=3);pg.click('.back')
     with pg.expect_download() as d: pg.click('text=Export CSV')

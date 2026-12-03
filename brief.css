@@ -92,3 +92,9 @@ html[lang=hi] #app h1,html[lang=hi] #app h2,html[lang=hi] #app #m h2,html[lang=h
 #app .pg p{margin-top:var(--s2);line-height:1.55;font-size:16px}#app .pg p:first-child{margin-top:0}
 #app #pn{margin-top:var(--s1)}
 @media(max-height:660px){.wel-cta{position:static;margin-top:var(--s3)}#app .welcome-art{height:clamp(140px,34dvh,220px)}}
+
+/* ---- welcome: art takes only the space the text and buttons leave (any text size or screen height) ---- */
+#app #screen:has(.wel-cta){display:flex;flex-direction:column;padding-bottom:var(--s3)}
+#app .wel{flex:1 0 auto;display:flex;flex-direction:column}
+#app .wel .welcome-art{flex:1 0 0;height:auto;min-height:140px;max-height:520px}
+#app .wel-cta{position:static;flex:none;margin-top:auto;padding-top:var(--s2)}
