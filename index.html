@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidemark</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Patrick+Hand&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF7E9;--card:#FFFDF8;--ink:#17495C;--mut:#52747F;--foam:#8FD0C4;--sand:#FFD98A;--glass:#BDE4EE;--line:#F0E2C8;--out:#CDE9EC;box-sizing:border-box}
 :root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
@@ -106,7 +106,7 @@ nav{border:0;box-shadow:0 10px 30px #17495C26}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 #m.voy:not([hidden]){display:block}#m.voy{padding:0;overflow:hidden;background:#F9E5CB}
-#sea,#ov{position:absolute;inset:0;width:100%;height:100%}#sea{object-fit:cover}
+
 .pen{fill:none;stroke:#fff;stroke-linecap:butt;stroke-dasharray:100 101;stroke-dashoffset:100;animation:write 1.5s cubic-bezier(.4,0,.3,1) forwards}@keyframes write{to{stroke-dashoffset:0}}
 .cur{fill:none;stroke:#EAF4EF;stroke-width:2.5;stroke-linecap:round;opacity:.38;stroke-dasharray:46 130 18 160;animation:cur 6s linear infinite}@keyframes cur{to{stroke-dashoffset:-354}}
 #bt{animation:rowb 3.2s ease-in-out infinite}@keyframes rowb{0%,100%{transform:translateY(5px)}45%{transform:translateY(-9px)}}
@@ -128,10 +128,26 @@ nav{border-radius:99px;backdrop-filter:blur(14px);background:color-mix(in srgb,v
 #screen{padding-top:168px}
 .btn,:root[data-theme=dark] .btn{background:#415566;color:#F9E5CB}
 :root[data-theme=dark] .btn{background:#F9E5CB;color:#34495A}
+
+#ov{position:absolute;inset:0;width:100%;height:100%}
+.cur2{animation:cur 7s linear infinite}
+h1,h2,#m h2,.row-on,.kick{font-family:'Patrick Hand','Comic Neue',cursive;font-style:normal;font-weight:400;letter-spacing:.01em}
+.card.rise,#screen>.card{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none;border-radius:38px 28px 42px 30px/30px 40px 28px 40px}
+.item .card.hab,#screen>.card.row{background:none;border-radius:0}
+input[type=text],input[type=time],textarea{border:0;border-radius:26px 20px 28px 22px/22px 28px 20px 26px;background:var(--card);box-shadow:0 5px 16px #34495a14}
+.chip{border:0;background:var(--card)}.chip.on{background:var(--foam)}
+.btn{border-radius:40px 34px 44px 36px/32px 40px 30px 38px}
+.bar{border-radius:40px 40px 14px 14px}.cell{border-radius:50%}
+.hero{height:250px}.chk{border-radius:48% 52% 55% 45%}
+.frame{border-radius:165px 165px 60px 60px}.thumb{border-radius:54px 54px 34px 34px}
+.nv{animation:nv .55s cubic-bezier(.2,.7,.2,1)}@keyframes nv{from{opacity:0;transform:translateY(10px)}}
+#screen .rise{animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+#m:not(.voy){background:#F9E4CA;color:#34495A}#m .btn{background:#425567;color:#F9E4CA}.orb{background:#82A795}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pen{stroke-dashoffset:0}}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
-<script src="voyage-art.js"></script>
+<script src="lettering.js"></script>
 <script src="voyage.js"></script>
 <script>
 const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
@@ -207,7 +223,7 @@ function settings(){const p=S.p,T=(k,l,s)=>`<div class="card row" style="margin-
 return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remind','Reminders','Show reminder times. No notifications yet')}${T('streak','Show streak counts','Off by default, no pressure')}${`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">Dark appearance</div><div class="nt">${p.dark===null?'Following your device':'Easy on the eyes at night'}</div></div><button class="tg ${isDark()?'on':''}" role="switch" aria-checked="${isDark()}" aria-label="Dark appearance" onclick="S.p.dark=!isDark();save();theme();render(true)"></button></div>`}${''}
 <label>Notification tone</label><div class="chips">${['Gentle','Quiet','Cheerful'].map(x=>`<button class="chip ${p.tone===x?'on':''}" onclick="S.p.tone='${x}';save();render(true)">${x}</button>`).join('')}</div>
 <button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
-function render(still){$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
+function render(still){if(!still){const q=$('#screen');q.classList.remove('nv');void q.offsetWidth;q.classList.add('nv')}$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
 nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
 theme();render();voyage();
 </script></body></html>
