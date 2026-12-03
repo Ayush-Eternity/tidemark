@@ -4,7 +4,7 @@
 <title>Tidemark</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F1E7;--card:#FFFCF6;--ink:#1F4E5F;--mut:#5E7F8A;--foam:#A8D5BA;--sand:#E8D9B8;--glass:#BFD9E6;--line:#E4DCCB;--out:#EDE6D6;box-sizing:border-box}
+:root{--bg:#FFF7E9;--card:#FFFDF8;--ink:#17495C;--mut:#52747F;--foam:#8FD0C4;--sand:#FFD98A;--glass:#BDE4EE;--line:#F0E2C8;--out:#CDE9EC;box-sizing:border-box}
 :root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}}
 *{box-sizing:border-box;margin:0;font-family:'DM Sans',system-ui,sans-serif}
@@ -60,8 +60,30 @@ label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:1
 .edit{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:48px;min-height:44px;font-size:13px;color:var(--mut)}
 .nm,.nt{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#screen{background:linear-gradient(180deg,#FFE3A8 0,var(--bg) 230px) local}
+:root[data-theme=dark] #screen{background:linear-gradient(180deg,#24505C 0,var(--bg) 230px) local}
+#m{position:absolute;inset:0;z-index:8;background:#FFF7E9;color:#17495C;display:flex;flex-direction:column;padding:34px 22px 22px;overflow-y:auto;animation:fade .5s both}
+#m[hidden]{display:none}
+.kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;display:flex;justify-content:space-between}
+.frame{flex:1;min-height:230px;margin:16px 0;border-radius:180px 180px 24px 24px;overflow:hidden;box-shadow:0 14px 34px #17495C33}
+.frame svg,.hero svg,.thumb svg{width:100%;height:100%;display:block}
+#m h2{font-size:27px;line-height:1.2;text-align:center;font-weight:500}
+#m .btn{background:#17495C;color:#FFF7E9;margin-top:16px}#m .ghost{color:#52747F;padding:10px}
+.hero{display:block;width:100%;height:150px;border-radius:22px;overflow:hidden;position:relative;margin-top:14px;padding:0}
+.hero span{position:absolute;left:12px;bottom:12px;background:#FFFDF8EE;color:#17495C;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.thumb{aspect-ratio:3/4;border-radius:60px 60px 12px 12px;overflow:hidden;padding:0}
+.w1{animation:roll 7s linear infinite}.w2{animation:roll 5s linear infinite reverse}@keyframes roll{to{transform:translateX(150px)}}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes sway{50%{transform:rotate(5deg)}}
+.glow{animation:gl 4s ease-in-out infinite}@keyframes gl{50%{opacity:.4}}
+.breath{animation:bh 5s ease-in-out infinite;transform-origin:165px 250px}@keyframes bh{50%{transform:scale(1.035)}}
+.orb{margin:10px auto 0;width:54px;height:54px;border-radius:50%;background:#8FD0C4;animation:orb 10s ease-in-out infinite}@keyframes orb{40%,60%{transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<div id="app"><div id="toast" role="status"></div><div id="screen"></div><nav id="nav" hidden></nav></div>
+<div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
+<script src="hope.js"></script>
 <script>
 const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
 const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -88,10 +110,15 @@ const doneOn=d=>{const a=S.log[f(d)]||[];return due(d).filter(h=>a.includes(h.id
 function toggleH(id){const k=f(new Date()),a=S.log[k]=S.log[k]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render(true)}
 function ratio(d){const t=due(d).length;return t?doneOn(d)/t:0}
 function streak(){let n=0;for(let i=0;i<365;i++){const d=ago(i);if(!due(d).length)continue;if(doneOn(d))n++;else if(i)break}return n}
-const welcome=()=>`<div class="rise" style="padding-top:60px"><h1>Small, steady,<br>always returning.</h1><p class="sub" style="max-width:260px">Tidemark is a quiet place for the habits you want to keep. A missed day is just a pause.</p></div>
-<div class="gl" style="width:60px;height:56px;background:var(--foam);right:50px;top:300px"></div><div class="gl" style="width:40px;height:38px;background:var(--glass);left:60px;top:360px;animation-delay:-2s"></div><div class="gl" style="width:28px;height:26px;background:var(--sand);right:120px;top:420px;animation-delay:-4s"></div>
-<div class="wave"><svg viewBox="0 0 800 300"><path d="M0 120Q100 70 200 120T400 120T600 120T800 120V300H0Z" fill="var(--glass)" opacity=".6"/><path d="M0 160Q100 110 200 160T400 160T600 160T800 160V300H0Z" fill="var(--foam)" opacity=".7"/></svg></div>
-<div style="position:absolute;left:22px;right:22px;bottom:40px"><button class="btn breathe" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
+const welcome=()=>`<div class="rise"><h1>A brighter tide<br>is on its way.</h1><p class="sub">Change gently, one small wave at a time. A missed day is just a pause.</p><div class="frame" style="height:430px;flex:none">${art(0)}</div></div>
+<div style="position:absolute;left:22px;right:22px;bottom:30px"><button class="btn" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
+let mi=0;
+function moment(kind,i){S.mi=i??((S.mi??-1)+1)%ART.length;mi=S.mi;save();const a=ART[mi],e=$('#m');
+const head={open:'A little hope',back:'Welcome back',break:'Take a breath',see:'Hope moment'}[kind];
+e.innerHTML=`<div class="kick"><span>${head}</span><span>${mi+1} / ${ART.length}</span></div><div class="frame">${art(mi)}</div><div class="kick" style="justify-content:center">${a[0]}</div><h2 style="margin-top:8px">${a[1]}</h2>${kind==='break'?'<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">Breathe in as it grows, out as it settles.</p>':''}<button class="btn" id="mc" onclick="closeM()">${kind==='break'?'I feel ready':'Continue'}</button><button class="ghost" onclick="moment('${kind}',${(mi+1)%ART.length})">Show me another</button>`;
+e.hidden=false;e.scrollTop=0;$('#screen').inert=$('#nav').inert=true;$('#mc').focus({preventScroll:true})}
+function closeM(){$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
+let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5&&S.welcomed){render(true);moment('back')}});
 const sched=h=>[h.freq==='Weekly'?'Weekly, '+new Date((h.created||'2026-01-05')+'T12:00').toLocaleDateString('en',{weekday:'long'}):h.freq,S.p.remind&&h.time].filter(Boolean).join(' · ');
 function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.habits.filter(h=>!list.includes(h)),t=list.length,n=doneOn(now),C=276.5,off=C*(1-(t?n/t:0));
 const hr=now.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
@@ -100,6 +127,7 @@ const k=streak();
 const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
 return`<h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
 <div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
+<button class="hero rise" onclick="moment('break')" aria-label="Take a hope break">${art((new Date().getDate())%ART.length)}<span>Take a hope break</span></button>
 ${list.map((h,i)=>card(h,i,true)).join('')}
 ${rest.length?'<label style="margin-top:26px">Not due today</label>'+rest.map((h,i)=>card(h,i,false)).join(''):''}
 ${S.habits.length?'':'<p class="sub" style="margin-top:30px">No habits yet. Add your first one.</p>'}`}
@@ -121,6 +149,7 @@ function reset(){if(armed!=='reset'){armed='reset';render(true);return}try{local
 function progress(){const days=[...Array(7)].map((_,i)=>ago(6-i));let act=0;for(let i=0;i<30;i++)if(ratio(ago(i))>0)act++;
 const note=S.sample?'<p class="sub">Includes sample history for this demo.</p>':'';
 return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>${note}
+<h2 style="margin-top:20px">Hope gallery</h2><div class="gal">${ART.map((a,i)=>`<button class="thumb" onclick="moment('see',${i})" aria-label="${a[0]}">${art(i).replaceAll('id="s','id="g').replaceAll('url(#s','url(#g')}</button>`).join('')}</div>
 <div class="card rise" style="margin-top:20px"><h2>This week</h2><div class="bars">${days.map((d,i)=>`<div class="bar" style="height:${Math.max(ratio(d),.05)*100}%;animation-delay:${i*.08}s"></div>`).join('')}</div><div style="display:flex">${days.map(d=>`<div class="bl">${d.toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.1s"><h2>Last 5 weeks</h2><div class="grid">${[...Array(35)].map((_,i)=>{const r=ratio(ago(34-i));return`<div class="cell" style="animation-delay:${i*.02}s;background:${r?'var(--foam)':'var(--line)'};opacity:${r?.35+r*.65:1}"></div>`}).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.2s"><div class="nm">${act} of the last 30 days</div><div class="nt">You showed up. That’s what builds a tide.</div></div>`}
@@ -130,5 +159,5 @@ return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remin
 <button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
 function render(still){$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
 nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
-theme();render();
+theme();render();moment('open',S.welcomed?undefined:0);
 </script></body></html>

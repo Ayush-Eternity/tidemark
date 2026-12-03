@@ -2,6 +2,7 @@
 
 A calm habit tracker. Self-initiated concept project (UI/UX design plus a working front-end).
 
+- Hope moments: 12 original SVG artworks with short lines (`hope.js`), shown on opening, on return after 10 minutes away, and on a hope break. Gallery under Progress.
 - Screens: Welcome, Today, New habit, Progress, Settings
 - Data is saved in the visitor's browser (localStorage). No backend, accounts or sync.
 - Habits can be added, edited and deleted. Daily, Weekdays and Weekly (on the weekday created) schedules.
