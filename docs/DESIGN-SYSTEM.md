@@ -23,8 +23,8 @@ Completion is never shown by colour alone: a check mark, a half fill (small vers
 
 ## Type (two families)
 
-- Headings: Newsreader (serif), 38 px h1, 23 px h2.
-- Interface: Atkinson Hyperlegible Next, 16 px body, 14 px notes and labels.
+- Headings: Instrument Serif (serif), 38 px h1, 23 px h2.
+- Interface: Albert Sans, 16 px body, 14 px notes and labels.
 - Hindi: Noto Serif Devanagari for headings, Noto Sans Devanagari for the interface (script only).
 - Sentence case everywhere. No all-caps labels.
 

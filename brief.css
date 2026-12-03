@@ -6,7 +6,7 @@
      Sea        #2E6F7A  secondary: progress, links, the tide
      Sun        #EDC25E  accent: selected states (ink text 8.6:1)
    Neutrals are tints of Paper and Ink. Habit tags are mid-tones of the palette (3:1+ on light and dark cards).
-   Type — two families: Newsreader (headings) and Atkinson Hyperlegible Next (interface).
+   Type — two families: Instrument Serif (headings) and Albert Sans (interface).
    Hindi uses Noto Serif / Noto Sans Devanagari for the script only.
    Spacing — 8-point grid: 8, 16, 24, 32, 40 (4 only as a half-step inside small controls). */
 :root{--paper:#FBF7EF;--brand:#A94B31;--sea:#2E6F7A;--sun:#EDC25E;--inkc:#1F2A37;
@@ -23,6 +23,11 @@ html:not([lang=hi]) #app #m h2,html:not([lang=hi]) #app #m #vt .vc{font-family:v
 html[lang=hi] #app *{font-family:var(--ui),'Noto Sans Devanagari',sans-serif}
 html[lang=hi] #app h1,html[lang=hi] #app h2,html[lang=hi] #app #m h2,html[lang=hi] #app .row-on,html[lang=hi] #app .stat b,html[lang=hi] #app .logo span{font-family:var(--serif),'Noto Serif Devanagari',serif}
 #app .chip.on,#app .lv.on .nm{font-weight:600}
+
+/* Instrument Serif has one weight: never fake a bold. */
+html:not([lang=hi]) #app h1,html:not([lang=hi]) #app h2,html:not([lang=hi]) #app .row-on,html:not([lang=hi]) #app .stat b,html:not([lang=hi]) #app .sd b,html:not([lang=hi]) #app .tide span,html:not([lang=hi]) #app .logo span{font-family:var(--serif);font-weight:400;letter-spacing:0}
+html:not([lang=hi]) #app h2{font-size:26px}
+html:not([lang=hi]) #app #m h2{font-size:28px;line-height:1.3}
 
 /* ---- spacing: 8-point grid ---- */
 #app #screen{padding:var(--s4) var(--s3) 112px}

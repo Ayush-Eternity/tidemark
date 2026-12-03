@@ -20,7 +20,7 @@ Flows: Welcome → Get started → Today; Today → Add → Save habit → Today
 | Secondary | Sea | `#2E6F7A` |
 | Accent / selected | Sun | `#EDC25E` (ink text 8.6:1) |
 
-- Type: Newsreader (headings) and Atkinson Hyperlegible Next (interface). Hindi adds Noto Serif/Sans Devanagari for the script.
+- Type: Instrument Serif (headings) and Albert Sans (interface). Hindi adds Noto Serif/Sans Devanagari for the script.
 - Spacing: 8-point grid (8, 16, 24, 32, 40). Tokens in `brief.css`.
 - Accessibility: completion shown by check mark and fill, not colour alone; 44 px+ tap targets; inline form errors with `aria-invalid`.
 - Full specification: `docs/DESIGN-SYSTEM.md`. Brief status: `docs/BRIEF-CHECKLIST.md`.
