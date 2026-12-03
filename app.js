@@ -1,4 +1,5 @@
-const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'],ACC=['#7FA79B','#8FB3D1','#D9A86C','#C79BB5'];
+const K='tidemark.v1',COL=['#14A89B','#1F8FDE','#FFB400','#FF6B4A'],ACC=['#FFB400','#1F8FDE','#14A89B','#FF6B4A'];
+const OLDC={'#6FB08F':0,'#7FB2CC':1,'#E3B66B':2,'#C99BB8':3};
 const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
 const day=k=>new Date(k+'T12:00');
@@ -7,8 +8,8 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LOC={en:'en',hi:'hi-IN',es:'es'};
 const fd=(d,o)=>d.toLocaleDateString(LOC[LANG],o);
 const cap=i=>(CAP[LANG]||{})[i]||ART[i];
-// singular wording for a count of exactly 1 (key:[English, Hindi, Spanish])
-{const X={ph_ses1:['1 session','1 बार','1 sesión'],n_week1:['Once a week','हफ़्ते में 1 बार','1 vez por semana'],n_month1:['Once a month','महीने में 1 बार','1 vez al mes'],un1_pages:['page','पन्ना','página'],un1_glasses:['glass','गिलास','vaso'],un1_times:['time','बार','vez']};for(const k in X){L.en[k]=X[k][0];L.hi[k]=X[k][1];L.es[k]=X[k][2]}}
+// singular wording for a count of exactly 1, and the tide labels (key:[English, Hindi, Spanish])
+{const X={ph_ses1:['1 session','1 बार','1 sesión'],n_week1:['Once a week','हफ़्ते में 1 बार','1 vez por semana'],n_month1:['Once a month','महीने में 1 बार','1 vez al mes'],un1_pages:['page','पन्ना','página'],un1_glasses:['glass','गिलास','vaso'],un1_times:['time','बार','vez'],td_lo:['Low tide','भाटा','Marea baja'],td_mid:['The tide is rising','ज्वार चढ़ रहा है','La marea sube'],td_hi:['High tide','पूर्ण ज्वार','Marea alta']};for(const k in X){L.en[k]=X[k][0];L.hi[k]=X[k][1];L.es[k]=X[k][2]}}
 // ---- fixed lists ----
 const IC={walk:'M13 4a1.5 1.5 0 1 0 .1 0M11 21l2-6-3-3 1-5-4 2-1 4M11 7l3 4 3 1M13 15l3 6',book:'M12 6C10 4 7 4 4 5v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1v14',drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z',leaf:'M5 19C5 9 11 5 20 4c0 10-5 15-12 14M5 20l9-10',moon:'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10Z',sun:'M12 8a4 4 0 1 0 .1 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',heart:'M12 20C3 14 3 8 6 6s5 0 6 2c1-2 3-4 6-2s3 8-6 14Z',pen:'M4 20l4-1L19 8l-3-3L5 16ZM14 7l3 3',weight:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12',music:'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-.1 0M19 16a2.5 2.5 0 1 1-.1 0',star:'M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.4 20l1.3-6.2L3 9.5l6.3-.7Z',wave:'M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0'};
 const icon=(k,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.wave}"/></svg>`;
@@ -28,7 +29,7 @@ const isDate=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const isTime=k=>/^\d\d:\d\d$/.test(k);
 function cleanH(h,old){const x={...blank(),pauses:[]};x.id=Number(h.id);
 ['name','note','mn','cue','desc','unit'].forEach(k=>x[k]=str(h[k]));
-x.c=COL.includes(h.c)?h.c:COL[0];x.time=isTime(h.time)?h.time:'';x.created=isDate(h.created)?h.created:(x.id>1e12?f(new Date(x.id)):'');
+x.c=COL.includes(h.c)?h.c:COL[OLDC[h.c]??0];x.time=isTime(h.time)?h.time:'';x.created=isDate(h.created)?h.created:(x.id>1e12?f(new Date(x.id)):'');
 if(old){const w=h.freq==='Weekly'?day(x.created||'2026-01-05').getDay():null;x.freq=h.freq==='Weekdays'||h.freq==='Weekly'?'days':'daily';x.days=w===null?[1,2,3,4,5]:[w];x.rem=!!x.time;if(h.sk&&!h.ed)Object.assign(x,SAMPLE[x.id]||{},{cue:seed().habits.find(s=>s.id===x.id)?.cue||''})}
 else{x.trk=TRK.includes(h.trk)?h.trk:'yn';['goal','min','more'].forEach(k=>x[k]=num(h[k]));x.freq=FQ.includes(h.freq)?h.freq:'daily';x.days=Array.isArray(h.days)?h.days.map(Number).filter(d=>d>=0&&d<7):[1,2,3,4,5];x.times=Math.max(1,Math.min(31,Number(h.times)||3));x.cat=CATS.includes(h.cat)?h.cat:'pers';x.icon=IC[h.icon]?h.icon:'wave';x.rem=!!h.rem;x.pauses=(Array.isArray(h.pauses)?h.pauses:[]).filter(p=>Array.isArray(p)&&isDate(p[0])&&isDate(p[1]))}
 ['arch','gr','snz','pausedUntil'].forEach(k=>{if(isDate(h[k]))x[k]=h[k]});if(h.sk)x.sk=1;if(h.ed)x.ed=1;return x}
@@ -187,9 +188,9 @@ function calendar(list){return`<div class="grid">${[...Array(35)].map((_,i)=>{co
 const welcome=()=>`<div class="rise"><h1>${t('w_h')}</h1><p class="sub">${t('w_s')}</p><div class="welcome-art">${art(0)}</div></div>
 <div style="position:absolute;left:22px;right:22px;bottom:26px"><button class="btn" onclick="begin(true)">${t('w_first')}</button><button class="ghost" onclick="begin(false)">${t('w_demo')}</button></div>`;
 function today(){const now=new Date(),d=selD(),hr=now.getHours(),g=t(hr<12?'gm':hr<18?'ga':'ge'),all=live(),active=sel?all:all.filter(h=>!hPaused(h)),list=active.filter(h=>isDue(h,d)),rest=active.filter(h=>!list.includes(h)),held=sel?[]:all.filter(hPaused);
-const neutral=list.filter(h=>['r','k'].includes(st(d,h.id))).length,tot=list.length-neutral,n=list.filter(h=>isDone(st(d,h.id))).length,C=276.5,off=C*(1-(tot?n/tot:0));
+const neutral=list.filter(h=>['r','k'].includes(st(d,h.id))).length,tot=list.length-neutral,n=list.filter(h=>isDone(st(d,h.id))).length;
 const y=dueOn(ago(1)),m=!list.length?t('nd'):!tot?t('rest_all'):n===tot?t('all_done'):n?t('prog'):y.length&&!y.some(h=>isDone(st(ago(1),h.id)))?t('yp'):t('fresh'),gc=sel?null:gradCand();
-const head=`<h1 class="rise">${g}</h1><p class="sub">${fd(d,{weekday:'long',day:'numeric',month:'long'})}</p>`;
+const head=`<div class="tk rise">${t(tot&&n===tot?'td_hi':n?'td_mid':'td_lo')}</div><h1 class="rise">${g}</h1><p class="sub">${fd(d,{weekday:'long',day:'numeric',month:'long'})}</p>`;
 const hero=`<button class="hero rise" onclick="moment('break')" aria-label="${esc(t('brk'))}">${art(now.getDate()%ART.length)}<span>${t('brk')}</span></button>`;
 if(paused())return head+`<div class="card rise" style="margin-top:20px"><h2>${t('pz')}</h2><p class="sub">${t('pz_s',{d:fd(day(S.pause),{weekday:'long',day:'numeric',month:'short'})})}</p><button class="btn" style="margin-top:16px" onclick="resume()">${t('back_now')}</button></div>`+hero;
 if(!all.length)return head+`<div class="card rise" style="margin-top:20px"><h2>${t('nohab')}</h2><p class="sub">${t('nohab_s')}</p><button class="btn" style="margin-top:14px" onclick="go('new')">${t('n_h')}</button></div>`+hero;
@@ -198,7 +199,7 @@ const path=(k,fn)=>`<button class="lv" onclick="${fn}"><span class="nm">${t(k)}<
 const wb=S.wb&&!sel?`<div class="card rise wb" style="margin-top:20px"><button class="x" onclick="back()" aria-label="${esc(t('dismiss'))}">×</button><h2>${t('wb_t')}</h2><p class="sub">${t('wb_s')}</p><p class="nt" style="margin-top:10px">${t('wb_q')}</p><div class="paths">${path('wb_c','back()')}${path('wb_e',"back('easy')")}${path('wb_m',"back('more')")}</div></div>`:'';
 const past=sel?`<div class="card rise" style="margin-top:14px"><h2>${t('past_h',{d:fd(d,{weekday:'long',day:'numeric',month:'short'})})}</h2><p class="sub">${t('past_s')}</p><button class="ghost" onclick="pick(0)">${t('back_today')}</button></div>`:'';
 return head+strip+wb+past+
-`<div class="card row rise" style="margin-top:16px"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${tot}</text></svg><div class="grow"><h2>${m}</h2></div></div>
+`<div class="card row rise tc"><div class="tide" role="img" aria-label="${n}/${tot}" style="--p:${tot?n/tot:0}"><span>${n}/${tot}</span></div><div class="grow"><h2>${m}</h2></div></div>
 ${sel?'':sw(t('busy'),t(busy()?'busy_on':'busy_s'),busy(),'toggleBusy()')}
 ${gc&&!S.wb?`<div class="card rise" style="margin-top:14px"><h2>${t('gr_q',{name:esc(hn(gc))})}</h2><p class="sub">${t('gr_s')}</p><div class="chips"><button class="chip on" onclick="grad(${gc.id})">${t('gr_y')}</button><button class="chip" onclick="snooze(${gc.id})">${t('gr_n')}</button></div></div>`:''}
 ${list.map((h,i)=>card(h,i,true)).join('')}${rest.length?`<label style="margin-top:26px">${t('notdue')}</label>`+rest.map((h,i)=>card(h,i,false)).join(''):''}${held.length?`<label style="margin-top:26px">${t('pz_list')}</label>`+held.map(h=>`<div class="card row held" style="margin-top:10px"><button class="grow plain" onclick="openH(${h.id})"><div class="nm">${esc(hn(h))}</div><div class="nt">${t('h_until',{d:fd(day(h.pausedUntil),{day:'numeric',month:'short'})})}</div></button><button class="chip" onclick="resumeH(${h.id})">${t('h_resume')}</button></div>`).join(''):''}
