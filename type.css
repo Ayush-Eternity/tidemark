@@ -1,0 +1,32 @@
+/* Type and paintings. Loaded last.
+   Newsreader (a reading serif) for headings, Atkinson Hyperlegible Next for the interface,
+   Shantell Sans (hand-drawn) only for the words on a hope moment. Sentence case everywhere. */
+:root{--bg:#FBF7EF;--card:#FFFDF9;--ink:#1F2A37;--mut:#5A6470;--line:#E9E1D2;--glass:#F0E9DB;--out:#E7E0D2;
+--serif:'Newsreader','Iowan Old Style',Georgia,serif;--ui:'Atkinson Hyperlegible Next',system-ui,sans-serif;--hand:'Shantell Sans','Segoe Print',cursive}
+:root[data-theme=dark]{--bg:#16212D;--card:#202D3B;--ink:#F4EEE2;--mut:#B3BDC8;--line:#324254;--glass:#2C3C4E;--out:#0D151E}
+html:not([lang=hi]) #app *{font-family:var(--ui)}
+html:not([lang=hi]) #app h1,html:not([lang=hi]) #app h2,html:not([lang=hi]) #app .row-on,html:not([lang=hi]) #app .stat b,html:not([lang=hi]) #app .sd b,html:not([lang=hi]) #app .tide span{font-family:var(--serif);font-optical-sizing:auto}
+#app h1{font-size:38px;font-weight:400;line-height:1.12;letter-spacing:-.012em}
+#app h2{font-size:23px;font-weight:500;line-height:1.25}
+#app .sub{font-size:16px;line-height:1.55}
+#app .hab .nm{font-size:17px;font-weight:600}#app .nt{font-size:14px;line-height:1.45}
+#app label{font-size:14px;font-weight:500}
+#app .kick,#app .tk{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+.tk:before,.sec:before{display:none}
+#app .row-on{font-size:20px;font-weight:400;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+html:not([lang=hi]) #app #m h2{font-family:var(--hand);font-size:25px;font-weight:400;line-height:1.4;letter-spacing:0}
+:root .btn,:root[data-theme=dark] .btn,#app #m .btn,#app #m .vb{background:#A94B31;color:#FFFAF3;box-shadow:none;border-radius:14px;letter-spacing:0}
+/* plain paper instead of header bands */
+#app #screen,:root[data-theme=dark] #app #screen{background:var(--bg);padding-top:30px}
+#app #m:not(.voy){background:var(--bg);color:var(--ink)}
+/* paintings */
+img.paint{width:100%;height:100%;object-fit:cover;display:block}
+.alive{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#app .hero{position:relative;width:100%;height:auto;aspect-ratio:4/5;margin:18px 0 8px;border-radius:18px;overflow:hidden;-webkit-mask:none;mask:none}
+#app .hero span{z-index:2;left:14px;bottom:14px;border-radius:10px;font-size:14px}
+#app .welcome-art{position:relative;overflow:hidden;margin:18px 0 0;border-radius:18px;height:clamp(180px,calc(100dvh - 460px),520px);-webkit-mask:none;mask:none}
+.stage:before{display:none}
+#app .frame{inset:0;border-radius:18px;overflow:hidden;box-shadow:none}
+#app .thumb{border-radius:10px;overflow:hidden;box-shadow:none}
+.petal{position:absolute;width:6px;height:8px;border-radius:60% 40%;background:#F8D93E;opacity:0;pointer-events:none;animation:petal linear infinite}
+@keyframes petal{15%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translate(-70px,120px) rotate(300deg)}}

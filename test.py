@@ -91,7 +91,7 @@ with sync_playwright() as p:
     nav(2);ok('progress sections',seen('Total practices') and seen('Days practised') and seen('A quiet look back') and seen('Milestones') and pg.locator('.grid .cell').count()==35);shot('progress')
     pg.locator('.chip',has_text='The small version').click();ok('reflection saves',ev('Object.values(S.refl).some(r=>r.h.length==1)'))
     pg.evaluate('document.querySelector("#screen").scrollTop=600');shot('progress_mid')
-    pg.locator('.thumb').first.click();ok('caption en',pg.locator('#m h2').inner_text()=='Today does not need yesterday’s permission.');pg.click('#mc')
+    pg.locator('.thumb').first.click();ok('caption en',pg.locator('#m h2').inner_text()=='Small and light still floats.');pg.click('#mc')
     # settings
     nav(3);pg.locator('.chip',has_text='Cheerful').click();ok('cheerful preview',seen('Wave time!'))
     ok('notification note',seen('No real notifications are sent yet'))
