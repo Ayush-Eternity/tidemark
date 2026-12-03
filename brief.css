@@ -91,3 +91,4 @@ html[lang=hi] #app h1,html[lang=hi] #app h2,html[lang=hi] #app #m h2,html[lang=h
 .concept{margin-top:var(--s3);padding:var(--s2);border-radius:14px;background:var(--glass);font-size:14px;line-height:1.5;color:var(--ink)}
 #app .pg p{margin-top:var(--s2);line-height:1.55;font-size:16px}#app .pg p:first-child{margin-top:0}
 #app #pn{margin-top:var(--s1)}
+@media(max-height:660px){.wel-cta{position:static;margin-top:var(--s3)}#app .welcome-art{height:clamp(140px,34dvh,220px)}}

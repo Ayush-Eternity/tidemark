@@ -102,7 +102,7 @@ const timeText=h=>S.p.remind&&h.rem&&h.time?h.time:'';
 // ---- toast, haptics ----
 function toast(x,undo){const e=$('#toast');e.innerHTML=esc(x)+(undo?` <button class="undo" onclick="undoLast()">${t('undo')}</button>`:'');e.classList.add('show');clearTimeout(tt0);tt0=setTimeout(()=>e.classList.remove('show'),undo?5000:2200)}
 const buzz=()=>{if(S.p.hap&&navigator.vibrate&&navigator.userActivation?.hasBeenActive!==false)navigator.vibrate(12)};
-function go(v){ERR={};if(v==='new'){N=blank();adv=false}if(v==='today'&&view!=='today')sel=0;view=v;armed='';OP=0;render();$('#screen').scrollTop=0}
+function go(v){ERR={};$('#toast').classList.remove('show');if(v==='new'){N=blank();adv=false}if(v==='today'&&view!=='today')sel=0;view=v;armed='';OP=0;render();$('#screen').scrollTop=0}
 function openH(id){cur=id;view='detail';armed='';OP=0;render();$('#screen').scrollTop=0}
 const sys=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>S.p.theme==='system'?sys.matches:S.p.theme==='dark';
@@ -135,7 +135,7 @@ function archH(id){H(id).arch=f(new Date());save();go('today');toast(t('arch_t')
 function restoreH(id){const h=H(id);delete h.arch;delete h.gr;h.snz=f(ago(-28));save();render(true)}
 function forget(ids){S.habits=S.habits.filter(h=>!ids.includes(h.id));for(const k in S.log)ids.forEach(i=>delete S.log[k][i]);for(const k in S.notes)ids.forEach(i=>delete S.notes[k][i])}
 function delH(id){if(armed!=='del'){armed='del';render(true);return}forget([id]);undoSnap=null;save();go('today');toast(t('deleted'))}
-function clearSample(){forget(S.habits.filter(h=>h.sk).map(h=>h.id));S.sample=false;if(S.name==='Alex')S.name='';save();if(!S.habits.length){N=blank();adv=false;go('first')}else render(true)}
+function clearSample(){forget(S.habits.filter(h=>h.sk).map(h=>h.id));S.sample=false;if(S.name==='Alex')S.name='';if(!S.habits.length){S.ms=[];S.refl={}}save();if(!S.habits.length){N=blank();adv=false;go('first')}else render(true)}
 function setLang(c){S.p.lang=c;LANG=c;save();theme();render(true)}
 function toggleBusy(){S.busy=busy()?'':f(new Date());save();render(true)}
 function tryBack(){S.wb=true;save();go('today')}
@@ -215,9 +215,8 @@ const past=sel?`<div class="card rise" style="margin-top:16px"><h2>${t('past_h',
 return head+strip+wb+past+
 `<div class="card row rise tc"><div class="tide" role="img" aria-label="${esc(t(tot===1?'sum1':'sum',{n,tot}))}" style="--p:${tot?n/tot:0}"><span>${n}/${tot}</span></div><div class="grow"><p class="sumline">${t(tot===1?'sum1':'sum',{n,tot})}</p><h2>${m}</h2></div></div>
 ${sel?'':sw(t('busy'),t(busy()?'busy_on':'busy_s'),busy(),'toggleBusy()')}
-${gc&&!S.wb?`<div class="card rise" style="margin-top:16px"><h2>${t('gr_q',{name:esc(hn(gc))})}</h2><p class="sub">${t('gr_s')}</p><div class="chips"><button class="chip on" onclick="grad(${gc.id})">${t('gr_y')}</button><button class="chip" onclick="snooze(${gc.id})">${t('gr_n')}</button></div></div>`:''}
 ${list.map((h,i)=>card(h,i,true)).join('')}${rest.length?`<label style="margin-top:24px">${t('notdue')}</label>`+rest.map((h,i)=>card(h,i,false)).join(''):''}${held.length?`<label style="margin-top:24px">${t('pz_list')}</label>`+held.map(h=>`<div class="card row held" style="margin-top:8px"><button class="grow plain" onclick="openH(${h.id})"><div class="nm">${esc(hn(h))}</div><div class="nt">${t('h_until',{d:fd(day(h.pausedUntil),{day:'numeric',month:'short'})})}</div></button><button class="chip" onclick="resumeH(${h.id})">${t('h_resume')}</button></div>`).join(''):''}
-${sel?'':`<button class="addh" onclick="go('new')"><span aria-hidden="true">+</span> ${t('add_h')}</button>${S.sample&&S.habits.some(h=>h.sk)?`<button class="ghost" onclick="clearSample()">${t('clr_s')}</button>`:''}<button class="row-on" onclick="voyage()">${t('row')}</button>${hero}`}`}
+${sel?'':gc&&!S.wb?`<div class="card rise" style="margin-top:16px"><h2>${t('gr_q',{name:esc(hn(gc))})}</h2><p class="sub">${t('gr_s')}</p><div class="chips"><button class="chip on" onclick="grad(${gc.id})">${t('gr_y')}</button><button class="chip" onclick="snooze(${gc.id})">${t('gr_n')}</button></div></div>`:''}${sel?'':`<button class="addh" onclick="go('new')"><span aria-hidden="true">+</span> ${t('add_h')}</button>${S.sample&&S.habits.some(h=>h.sk)?`<button class="ghost" onclick="clearSample()">${t('clr_s')}</button>`:''}<button class="row-on" onclick="voyage()">${t('row')}</button>${hero}`}`}
 function form(first){const yn=N.trk==='yn',editing=view==='edit';
 const err=k=>ERR[k]?`<p class="err" id="err-${k}" role="alert">${t(ERR[k])}</p>`:'';
 const inv=k=>ERR[k]?` aria-invalid="true" aria-describedby="err-${k}"`:'';
