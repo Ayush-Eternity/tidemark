@@ -145,19 +145,16 @@ input[type=text],input[type=time],textarea{border:0;border-radius:26px 20px 28px
 #m:not(.voy){background:#F9E4CA;color:#34495A}#m .btn{background:#425567;color:#F9E4CA}.orb{background:#82A795}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.pen{stroke-dashoffset:0}}
 
-#sea,#ov{position:absolute;inset:0;width:100%;height:100%}#sea{object-fit:cover}
-#screen,:root[data-theme=dark] #screen{background:var(--hdr) top/100% 200px no-repeat local,var(--bg)}
-.frame,.hero,.thumb,.welcome-art{position:relative}.frame{position:absolute}
-.frame:after,.hero:after,.thumb:after,.welcome-art:after,#app:after{content:'';position:absolute;inset:0;background:var(--tex) 0 0/360px;mix-blend-mode:soft-light;pointer-events:none}
-.frame:after,.hero:after,.thumb:after,.welcome-art:after{opacity:.9}#app:after{opacity:.42;z-index:12}
-.hero span{z-index:1}
-.btn{background-image:var(--tex)!important;background-blend-mode:soft-light}
+
+.ink{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:none;stroke-dasharray:1 2;stroke-dashoffset:1.01;opacity:0;animation:ink .55s cubic-bezier(.45,0,.35,1) forwards}
+@keyframes ink{1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.cur{stroke-width:2.2;opacity:.34;stroke-dasharray:90 170 40 200;animation-name:cur2k;animation-timing-function:linear;animation-iteration-count:infinite}@keyframes cur2k{to{stroke-dashoffset:-500}}
+#bt{animation:rowb 4s cubic-bezier(.45,0,.55,1) infinite}.oarL{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.oarR{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.ripl{animation-duration:4s}
+@media(prefers-reduced-motion:reduce){.ink{stroke-dashoffset:0;opacity:1}}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
-<script src="lettering.js"></script>
 <script src="voyage.js"></script>
-<script src="paint.js"></script>
 <script>
 const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
 const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

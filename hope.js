@@ -34,4 +34,4 @@ const m=[
 ()=>sun(150,188,40,'#F7E3C3')+boat(150,288,.72)+L('M60 92q9-9 18 0q9-9 18 0M200 66q7-7 14 0q7-7 14 0','#425567',2)][i];
 // boats sit on the water, everything else rises behind it
 const front=[8,11].includes(i);
-return`<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${ART[i][0]} artwork"><rect width="300" height="380" fill="${sky}"/>${star}${small?'':`<filter id="${u}e" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>`}<g ${small?'':`filter="url(#${u}e)"`}>${front?bands+m():m()+bands}</g>${small?'':`<filter id="${u}"><feTurbulence type="fractalNoise" baseFrequency=".7 .45" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .7 -.25"/></filter><rect width="300" height="380" filter="url(#${u})" opacity=".4"/>`}</svg>`}
+return`<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${ART[i][0]} artwork"><rect width="300" height="380" fill="${sky}"/>${star}${front?bands+m():m()+bands}</svg>`}
