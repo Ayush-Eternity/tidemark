@@ -181,8 +181,15 @@ nav svg{display:block;margin:0 auto 4px}
 .stage:before{display:none}.frame{inset:0;border-radius:3px;box-shadow:none;filter:url(#torn)}
 #m h2{font-size:31px;font-style:normal;line-height:1.1}.kick{font-family:Figtree,sans-serif;letter-spacing:.3em;color:var(--mut)}
 .gal{gap:12px}.thumb{border-radius:8px;box-shadow:0 7px 15px #3b2a1a2e}.orb{background:var(--foam)}
+
+.alive{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .frame{filter:none;border-radius:6px;background:#F7EFDF}
+.welcome-art{position:relative;overflow:hidden;height:470px;margin:12px -22px 0;-webkit-mask:linear-gradient(transparent,#000 12%,#000 86%,transparent);mask:linear-gradient(transparent,#000 12%,#000 86%,transparent)}
+.hero{position:relative;height:290px!important}.hero span{z-index:2}
+.frame:after,.hero:after,.thumb:after,.welcome-art:after,#app:after{display:none}
+.petal{position:absolute;width:6px;height:8px;border-radius:60% 40% 60% 40%;background:#F8D93E;opacity:0;pointer-events:none;animation:petal linear infinite}
+@keyframes petal{15%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translate(-70px,120px) rotate(300deg)}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
 <script src="voyage.js"></script>
@@ -226,7 +233,7 @@ function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.h
 const hr=now.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
 const m=!t?'Nothing due today.':n===t?'All done. Rest well.':n?'Steady progress. That counts.':due(ago(1)).length&&!doneOn(ago(1))?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
 const k=streak();
-const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="thm">${art([1,4,2,7,5,3][S.habits.indexOf(h)%6],true)}</span><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
+const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="thm">${art([2,4,0,3,1,5][S.habits.indexOf(h)%6],true)}</span><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
 return`<div class="brand">TIDE<i></i>MARK</div><h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
 <div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
 <button class="row-on" onclick="voyage()">Row for a quiet minute</button>
@@ -266,4 +273,5 @@ const ICON=['M4 11 12 4l8 7v9h-5v-6H9v6H4Z','M12 5v14M5 12h14','M5 20V11M12 20V4
 const icons=()=>document.querySelectorAll('nav button').forEach((b,i)=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[i%4]}"/></svg>`)});
 new MutationObserver(icons).observe(document.querySelector('nav'),{childList:true,subtree:true});
 theme();render();icons();voyage();
-</script></body></html>
+</script><script src="live.js"></script>
+</body></html>

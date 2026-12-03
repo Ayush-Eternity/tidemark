@@ -2,7 +2,7 @@
 
 A calm habit tracker. Self-initiated concept project (UI/UX design plus a working front-end).
 
-- Hope moments: 12 original watercolour-style canvas paintings with short lines (`hope.js`), shown on opening, on return after 10 minutes away, and on a hope break. Gallery under Progress.
+- Hope moments: six paintings by Ayush (made with Nano Banana, in `art/`) given natural motion by `live.js` with short lines (`hope.js`), shown on opening, on return after 10 minutes away, and on a hope break. Gallery under Progress.
 - Row on: the boat artwork by Ayush, animated (`voyage.js`, drawn with B-spline curves and single-stroke vector lettering), shown on opening.
 - Screens: Welcome, Today, New habit, Progress, Settings
 - Data is saved in the visitor's browser (localStorage). No backend, accounts or sync.
