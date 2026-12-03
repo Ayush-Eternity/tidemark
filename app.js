@@ -7,6 +7,8 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LOC={en:'en',hi:'hi-IN',es:'es'};
 const fd=(d,o)=>d.toLocaleDateString(LOC[LANG],o);
 const cap=i=>(CAP[LANG]||{})[i]||ART[i];
+// singular wording for a count of exactly 1 (key:[English, Hindi, Spanish])
+{const X={ph_ses1:['1 session','1 बार','1 sesión'],n_week1:['Once a week','हफ़्ते में 1 बार','1 vez por semana'],n_month1:['Once a month','महीने में 1 बार','1 vez al mes'],un1_pages:['page','पन्ना','página'],un1_glasses:['glass','गिलास','vaso'],un1_times:['time','बार','vez']};for(const k in X){L.en[k]=X[k][0];L.hi[k]=X[k][1];L.es[k]=X[k][2]}}
 // ---- fixed lists ----
 const IC={walk:'M13 4a1.5 1.5 0 1 0 .1 0M11 21l2-6-3-3 1-5-4 2-1 4M11 7l3 4 3 1M13 15l3 6',book:'M12 6C10 4 7 4 4 5v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1v14',drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z',leaf:'M5 19C5 9 11 5 20 4c0 10-5 15-12 14M5 20l9-10',moon:'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10Z',sun:'M12 8a4 4 0 1 0 .1 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',heart:'M12 20C3 14 3 8 6 6s5 0 6 2c1-2 3-4 6-2s3 8-6 14Z',pen:'M4 20l4-1L19 8l-3-3L5 16ZM14 7l3 3',weight:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12',music:'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-.1 0M19 16a2.5 2.5 0 1 1-.1 0',star:'M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.4 20l1.3-6.2L3 9.5l6.3-.7Z',wave:'M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0'};
 const icon=(k,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.wave}"/></svg>`;
@@ -49,12 +51,12 @@ let S;try{const raw=JSON.parse(localStorage.getItem(K));if(raw)S=upgrade(raw)}ca
 LANG=S.p.lang||'en';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 save();
-let view=S.welcomed?'today':'welcome',N=blank(),armed='',OP=0,mi=0,sel=0,cur=0,adv=false,undoSnap=null,tt0;
+let view=S.welcomed?'today':'welcome',N=blank(),armed='',OP=0,mi=0,sel=0,cur=0,adv=false,undoSnap=null,tt0,afterM='';
 // ---- text helpers ----
 const hx=(h,k)=>h.sk&&!h.ed?t('s'+h.id+k):({n:h.name,t:h.note,m:h.mn,c:h.cue})[k];
 const hn=h=>hx(h,'n');
-const unitL=h=>{const u=h.unit||(h.trk==='dur'?'min':'times');return L.en['un_'+u]?t('un_'+u):u};
-const amt=(h,a)=>a+' '+unitL(h);
+const unitL=(h,a)=>{const u=h.unit||(h.trk==='dur'?'min':'times'),p=a===1&&L.en['un1_'+u]?'un1_':'un_';return L.en[p+u]?t(p+u):u};
+const amt=(h,a)=>a+' '+unitL(h,a);
 const H=id=>S.habits.find(h=>h.id===id);
 // ---- schedule ----
 const live=()=>S.habits.filter(h=>!h.gr&&!h.arch);
@@ -82,7 +84,8 @@ const paused=()=>S.pause&&S.pause>=f(new Date());
 const busy=()=>S.busy===f(new Date());
 const hPaused=h=>h.pausedUntil&&h.pausedUntil>=f(new Date());
 const wdName=(d,w='short')=>fd(new Date(2026,0,4+d),{weekday:w});
-function freqText(h){if(h.freq==='week')return t('n_week',{n:h.times});if(h.freq==='month')return t('n_month',{n:h.times});if(h.freq==='daily'||h.days.length===7)return t('fq_daily');const s=[...h.days].sort().join('');if(s==='12345')return t('pre_wd');if(s==='06')return t('pre_we');return [...h.days].sort().map(d=>wdName(d)).join(', ')}
+const nTimes=(fq,n)=>t(n===1?(fq==='week'?'n_week1':'n_month1'):(fq==='week'?'n_week':'n_month'),{n});
+function freqText(h){if(h.freq==='week'||h.freq==='month')return nTimes(h.freq,h.times);if(h.freq==='daily'||h.days.length===7)return t('fq_daily');const s=[...h.days].sort().join('');if(s==='12345')return t('pre_wd');if(s==='06')return t('pre_we');return [...h.days].sort().map(d=>wdName(d)).join(', ')}
 const timeText=h=>S.p.remind&&h.rem&&h.time?h.time:'';
 // ---- toast, haptics ----
 function toast(x,undo){const e=$('#toast');e.innerHTML=esc(x)+(undo?` <button class="undo" onclick="undoLast()">${t('undo')}</button>`:'');e.classList.add('show');clearTimeout(tt0);tt0=setTimeout(()=>e.classList.remove('show'),undo?5000:2200)}
@@ -98,7 +101,7 @@ function level(h,a){if(h.goal!==''&&a>h.goal)return'x';if(h.goal===''||a>=h.goal
 function amountFor(h,s){if(h.trk==='yn')return'';const g=h.goal===''?1:h.goal;if(s==='m')return h.min===''?Math.min(1,g):h.min;if(s==='x')return h.more===''?g*2:h.more;return g}
 function write(id,e){const k=f(selD()),d=S.log[k]=S.log[k]||{};undoSnap={k,id,prev:d[id],wb:S.wb};if(e)d[id]={...e,at:Date.now()};else{delete d[id];if(S.notes[k])delete S.notes[k][id]}S.wb=false;save()}
 function undoLast(){if(!undoSnap)return;const{k,id,prev}=undoSnap,d=S.log[k]=S.log[k]||{};if(prev)d[id]=prev;else delete d[id];S.wb=undoSnap.wb;undoSnap=null;save();render(true);toast(t('undone'))}
-function after(msg){buzz();render(true);if(!milestone())toast(msg,true)}
+function after(msg){buzz();render(true);if(!milestone())toast(msg,true);else afterM=msg}
 function entryFor(h,s){const e={s};if(s!=='r'&&s!=='k'){const a=amountFor(h,s);if(a!=='')e.a=a}return e}
 function tap(id){const h=H(id);if(entry(selD(),id)){write(id,null);render(true);toast(t('cleared'),true);return}write(id,entryFor(h,busy()&&!sel?'m':'f'));after(t('tn_'+S.p.tone))}
 function mark(id,s){const h=H(id);if(st(selD(),id)===s){write(id,null);render(true);toast(t('cleared'),true);return}write(id,entryFor(h,s));after(t(s==='r'||s==='k'?'st_'+s:'tn_'+S.p.tone))}
@@ -156,7 +159,7 @@ if(c){idx=c.art;a=[c.kick,c.title]}else{S.mi=i??((S.mi??-1)+1)%ART.length;idx=mi
 const br=kind==='break';
 e.innerHTML=`<div class="kick"><span>${c?c.kick:t('mh_'+kind)}</span><span>${c?'':idx+1+' / '+ART.length}</span></div><div class="stage"><div class="frame">${art(idx)}</div></div>${c?'':`<div class="kick" style="justify-content:center">${a[0]}</div>`}<h2 style="margin-top:8px">${esc(a[1])}</h2>${c?`<p class="sub" style="text-align:center">${c.line}</p>`:''}${br?`<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">${t('m_breathe')}</p>`:''}<button class="btn" id="mc" onclick="closeM()">${t(br?'m_ready':'m_cont')}</button>${c?'':`<button class="ghost" onclick="moment('${kind}',${(idx+1)%ART.length})">${t('m_more')}</button>`}`;
 e.hidden=false;e.scrollTop=0;$('#screen').inert=$('#nav').inert=true;$('#mc').focus({preventScroll:true})}
-function closeM(){cancelAnimationFrame(vr);$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
+function closeM(){cancelAnimationFrame(vr);$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false;if(afterM){const m=afterM;afterM='';if(undoSnap)toast(m,true)}}
 // ---- shared pieces ----
 const chip=(on,label,fn,cls='')=>`<button class="chip ${cls} ${on?'on':''}" aria-pressed="${!!on}" onclick="${fn}">${label}</button>`;
 const sw=(label,sub,on,fn)=>`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">${label}</div><div class="nt">${sub}</div></div><button class="tg ${on?'on':''}" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" onclick="${fn}"></button></div>`;
@@ -196,9 +199,10 @@ const wb=S.wb&&!sel?`<div class="card rise wb" style="margin-top:20px"><button c
 const past=sel?`<div class="card rise" style="margin-top:14px"><h2>${t('past_h',{d:fd(d,{weekday:'long',day:'numeric',month:'short'})})}</h2><p class="sub">${t('past_s')}</p><button class="ghost" onclick="pick(0)">${t('back_today')}</button></div>`:'';
 return head+strip+wb+past+
 `<div class="card row rise" style="margin-top:16px"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${tot}</text></svg><div class="grow"><h2>${m}</h2></div></div>
-${sel?'':sw(t('busy'),t(busy()?'busy_on':'busy_s'),busy(),'toggleBusy()')+`<button class="row-on" onclick="voyage()">${t('row')}</button>${hero}`}
+${sel?'':sw(t('busy'),t(busy()?'busy_on':'busy_s'),busy(),'toggleBusy()')}
 ${gc&&!S.wb?`<div class="card rise" style="margin-top:14px"><h2>${t('gr_q',{name:esc(hn(gc))})}</h2><p class="sub">${t('gr_s')}</p><div class="chips"><button class="chip on" onclick="grad(${gc.id})">${t('gr_y')}</button><button class="chip" onclick="snooze(${gc.id})">${t('gr_n')}</button></div></div>`:''}
-${list.map((h,i)=>card(h,i,true)).join('')}${rest.length?`<label style="margin-top:26px">${t('notdue')}</label>`+rest.map((h,i)=>card(h,i,false)).join(''):''}${held.length?`<label style="margin-top:26px">${t('pz_list')}</label>`+held.map(h=>`<div class="card row held" style="margin-top:10px"><button class="grow plain" onclick="openH(${h.id})"><div class="nm">${esc(hn(h))}</div><div class="nt">${t('h_until',{d:fd(day(h.pausedUntil),{day:'numeric',month:'short'})})}</div></button><button class="chip" onclick="resumeH(${h.id})">${t('h_resume')}</button></div>`).join(''):''}`}
+${list.map((h,i)=>card(h,i,true)).join('')}${rest.length?`<label style="margin-top:26px">${t('notdue')}</label>`+rest.map((h,i)=>card(h,i,false)).join(''):''}${held.length?`<label style="margin-top:26px">${t('pz_list')}</label>`+held.map(h=>`<div class="card row held" style="margin-top:10px"><button class="grow plain" onclick="openH(${h.id})"><div class="nm">${esc(hn(h))}</div><div class="nt">${t('h_until',{d:fd(day(h.pausedUntil),{day:'numeric',month:'short'})})}</div></button><button class="chip" onclick="resumeH(${h.id})">${t('h_resume')}</button></div>`).join(''):''}
+${sel?'':`<button class="row-on" onclick="voyage()">${t('row')}</button>${hero}`}`}
 function form(first){const yn=N.trk==='yn',editing=view==='edit';
 const field=(id,label,key,ph='',max=60)=>`<label for="${id}">${label}</label><input type="text" id="${id}" maxlength="${max}" value="${esc(N[key])}" placeholder="${esc(ph)}" oninput="N.${key}=this.value">`;
 const nf=(id,label,key)=>`<div><label for="${id}">${label}</label><input type="number" id="${id}" min="0" step="any" inputmode="decimal" value="${esc(N[key])}" oninput="N.${key}=this.value"></div>`;
@@ -207,7 +211,7 @@ const basic=`${field('nm',t('l_name'),'name',t('ph_name'))}
 <label>${t('l_trk')}</label><div class="chips">${TRK.map(k=>chip(N.trk===k,t('trk_'+k),`setTrk('${k}')`)).join('')}</div>
 <label>${t('l_freq')}</label><div class="chips">${FQ.map(k=>chip(N.freq===k,t('fq_'+k),`N.freq='${k}';render(true)`)).join('')}</div>
 ${N.freq==='days'?`<div class="days">${[1,2,3,4,5,6,0].map(d=>`<button class="dy ${N.days.includes(d)?'on':''}" aria-pressed="${N.days.includes(d)}" aria-label="${wdName(d,'long')}" onclick="togDay(${d})">${wdName(d,'narrow')}</button>`).join('')}</div><div class="chips">${chip(false,t('pre_wd'),'N.days=[1,2,3,4,5];render(true)')}${chip(false,t('pre_we'),'N.days=[6,0];render(true)')}</div>`:''}
-${flex(N)?`<div class="row step"><button class="chip" onclick="N.times=Math.max(1,N.times-1);render(true)" aria-label="${t('less')}">−</button><div class="nm grow">${t(N.freq==='week'?'n_week':'n_month',{n:N.times})}</div><button class="chip" onclick="N.times=Math.min(${N.freq==='week'?7:31},N.times+1);render(true)" aria-label="${t('more_n')}">+</button></div><p class="nt">${t('flex_s')}</p>`:''}
+${flex(N)?`<div class="row step"><button class="chip" onclick="N.times=Math.max(1,N.times-1);render(true)" aria-label="${t('less')}">−</button><div class="nm grow">${nTimes(N.freq,N.times)}</div><button class="chip" onclick="N.times=Math.min(${N.freq==='week'?7:31},N.times+1);render(true)" aria-label="${t('more_n')}">+</button></div><p class="nt">${t('flex_s')}</p>`:''}
 ${yn?'':`<div class="two">${nf('gl',t('l_goal'),'goal')}${N.trk==='dur'?'':`<div><label for="un">${t('l_unit')}</label><input type="text" id="un" maxlength="20" value="${esc(N.unit)}" placeholder="${esc(t('ph_unit'))}" oninput="N.unit=this.value"></div>`}</div>`}`;
 const more=`${yn?'':`<div class="two">${nf('mi',t('l_min'),'min')}${nf('mo',t('l_more'),'more')}</div>`}
 ${field('mn',t('l_mn'),'mn',t('ph_mn'))}${field('cu',t('l_cue'),'cue',t('ph_cue'))}
@@ -239,7 +243,7 @@ if(!any)return head+box(t('p_empty'),`<p class="sub">${t('p_empty_s')}</p>`)+gal
 const each=list.map(h=>({h,...planned(h),tot:totals(h)})),C=each.reduce((a,x)=>a+x.c,0),P=each.reduce((a,x)=>a+x.p,0),practices=S.habits.reduce((a,h)=>a+totals(h).n,0);
 const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${t(k)}</span></div>`;
 return head+`<div class="stats rise">${stat(P?C+'/'+P:'–','t_rate')}${stat(practices,'t_prac')}${stat(totalDays(),'t_days')}</div>`+
-(each.length?box(t('ph_h'),each.map(x=>`<button class="msr ph plain" onclick="openH(${x.h.id})"><span class="hi" style="--c:${x.h.c}">${icon(x.h.icon)}</span><div class="grow"><div class="nm">${esc(hn(x.h))}</div><div class="nt">${x.p?t('ph_line',{c:x.c,n:x.p}):t('ph_none')} · ${t('ph_ses',{n:x.tot.n})}${x.h.trk==='yn'||!x.tot.a?'':' · '+esc(t('ph_tot',{a:x.tot.a,u:unitL(x.h)}))}</div><div class="meter"><i style="width:${x.p?x.c/x.p*100:0}%"></i></div></div></button>`).join('')):'')+
+(each.length?box(t('ph_h'),each.map(x=>`<button class="msr ph plain" onclick="openH(${x.h.id})"><span class="hi" style="--c:${x.h.c}">${icon(x.h.icon)}</span><div class="grow"><div class="nm">${esc(hn(x.h))}</div><div class="nt">${x.p?t('ph_line',{c:x.c,n:x.p}):t('ph_none')} · ${x.tot.n===1?t('ph_ses1'):t('ph_ses',{n:x.tot.n})}${x.h.trk==='yn'||!x.tot.a?'':' · '+esc(t('ph_tot',{a:x.tot.a,u:unitL(x.h,x.tot.a)}))}</div><div class="meter"><i style="width:${x.p?x.c/x.p*100:0}%"></i></div></div></button>`).join('')):'')+
 box(t('mo'),calendar(S.habits.filter(h=>!h.arch&&!h.gr)))+
 box(t('rf_h'),`<p class="sub">${t('rf_s')}</p><div class="chips">${['sh','sv','rw','st'].map(k=>chip(R.includes(k),t('rf_'+k),`reflT('${k}')`)).join('')}</div>`)+
 box(t('ms_h'),['first','w1','w3','grad'].map(k=>`<div class="msr"><span class="dot ${S.ms.includes(k)?'':'o'}"></span><div><div class="nm">${t('ms_'+k)}</div><div class="nt">${t('ms_'+k+'_l')}</div></div></div>`).join(''))+
