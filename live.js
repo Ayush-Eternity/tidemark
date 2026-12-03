@@ -46,7 +46,7 @@ new MutationObserver(scan).observe(document.getElementById('app'),{childList:tru
 (()=>{try{
 const X={
 w_have:['I already have an account','मेरा पहले से खाता है','Ya tengo una cuenta'],
-w_have_s:['Tidemark keeps data on your device. Restore from a backup file.','Tidemark डेटा आपके डिवाइस पर रखता है। बैकअप फ़ाइल से वापस लाएँ।','Tidemark guarda los datos en tu dispositivo. Recupera desde una copia de seguridad.'],
+w_have_s:['Restore from a backup file','बैकअप फ़ाइल से वापस लाएँ','Recupera desde una copia'],
 em_l:['Email address (optional)','ईमेल पता (वैकल्पिक)','Correo electrónico (opcional)'],
 em_ph:['you@example.com','you@example.com','tu@ejemplo.com'],
 acc_note:['Your name and email stay on this device. Tidemark has no sign-in, so nothing is sent anywhere.','आपका नाम और ईमेल इसी डिवाइस पर रहते हैं। Tidemark में साइन-इन नहीं है, इसलिए कुछ भी कहीं नहीं भेजा जाता।','Tu nombre y tu correo se quedan en este dispositivo. Tidemark no tiene inicio de sesión, así que no se envía nada.'],
