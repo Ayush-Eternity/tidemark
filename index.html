@@ -105,12 +105,16 @@ nav{border:0;box-shadow:0 10px 30px #17495C26}
 .w1{animation:roll 9s ease-in-out infinite}.w2{animation:roll 7s ease-in-out infinite reverse}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-#m.voy:not([hidden]){display:block}#m.voy{padding:0;overflow:hidden;background:#7FB9D8}#sea{width:100%;height:100%;display:block}
-.vt{position:absolute;left:30px;right:30px;top:11%;text-align:center}
-#vl{font:italic 500 38px/1.12 'Cormorant Garamond',Garamond,Georgia,serif;color:#143F55;animation:linger 4.2s both}
-#vl span{display:inline-block;animation:surface 1.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes surface{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
-#m .vb{position:absolute;left:60px;right:60px;bottom:26px;width:auto;background:#FFF8E9;color:#17495C;margin:0}
+#m.voy:not([hidden]){display:block}#m.voy{padding:0;overflow:hidden;background:#F9E5CB}
+#sea,#ov{position:absolute;inset:0;width:100%;height:100%}#sea{object-fit:cover}
+.pen{fill:none;stroke:#fff;stroke-linecap:butt;stroke-dasharray:100 101;stroke-dashoffset:100;animation:write 1.5s cubic-bezier(.4,0,.3,1) forwards}@keyframes write{to{stroke-dashoffset:0}}
+.cur{fill:none;stroke:#EAF4EF;stroke-width:2.5;stroke-linecap:round;opacity:.38;stroke-dasharray:46 130 18 160;animation:cur 6s linear infinite}@keyframes cur{to{stroke-dashoffset:-354}}
+#bt{animation:rowb 3.2s ease-in-out infinite}@keyframes rowb{0%,100%{transform:translateY(5px)}45%{transform:translateY(-9px)}}
+.oarL{transform-origin:408px 1520px;animation:oL 3.2s ease-in-out infinite}.oarR{transform-origin:536px 1505px;animation:oR 3.2s ease-in-out infinite}
+@keyframes oL{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-15deg)}}@keyframes oR{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(15deg)}}
+.ripl{transform-origin:468px 1530px;animation:rp 3.2s ease-in-out infinite}@keyframes rp{0%{opacity:0;transform:translateY(-14px)}35%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+#m .vb{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:auto;padding:12px 34px;background:#415566;color:#F9E5CB;margin:0;box-shadow:none;animation:fade 1s 8s both}
+@media(prefers-reduced-motion:reduce){.pen{stroke-dashoffset:0}.ripl{opacity:1}}
 .row-on{display:block;width:100%;text-align:left;margin-top:14px;padding:6px 2px;font:italic 500 22px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:5px}
 .item .card.hab{background:none;box-shadow:none;border-radius:0;margin-top:0;padding:18px 70px 18px 2px;border-bottom:1px solid #17495C1c}
 .item .edit{right:0}
@@ -118,9 +122,16 @@ nav{border:0;box-shadow:0 10px 30px #17495C26}
 .hero span{left:22px;bottom:44px}
 #screen>.card.row{background:none;box-shadow:none;padding:8px 0}
 nav{border-radius:99px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}nav button{border-radius:99px}
+:root,:root[data-theme=light]{--bg:#F9E5CB;--card:#FDF1DF;--ink:#34495A;--mut:#566D77;--foam:#7FA79B;--glass:#B7CCD0;--sand:#EFD5B0;--line:#E6D0B0;--out:#9CC3C2}
+:root[data-theme=dark]{--bg:#41525F;--card:#4D606D;--ink:#F9E5CB;--mut:#C3D0D2;--foam:#7FA79B;--glass:#6A8796;--line:#617481;--out:#2F3E49}
+#screen,:root[data-theme=dark] #screen{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 200' preserveAspectRatio='none'%3E%3Cpath fill='%237FA79B' d='M0 0H390V150C330 190 290 120 215 145S90 195 0 140Z'/%3E%3Cpath fill='%236F93A8' d='M0 0H390V118C320 160 270 90 200 120S80 158 0 108Z'/%3E%3Cpath fill='%23718591' d='M0 0H390V86C325 125 255 62 185 92S75 120 0 76Z'/%3E%3Cpath fill='%23415566' d='M0 0H390V55C310 95 250 35 170 64S65 82 0 48Z'/%3E%3C/svg%3E") top/100% 200px no-repeat local,var(--bg)}
+#screen{padding-top:168px}
+.btn,:root[data-theme=dark] .btn{background:#415566;color:#F9E5CB}
+:root[data-theme=dark] .btn{background:#F9E5CB;color:#34495A}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
+<script src="voyage-art.js"></script>
 <script src="voyage.js"></script>
 <script>
 const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
