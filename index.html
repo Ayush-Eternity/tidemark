@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidemark</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF7E9;--card:#FFFDF8;--ink:#17495C;--mut:#52747F;--foam:#8FD0C4;--sand:#FFD98A;--glass:#BDE4EE;--line:#F0E2C8;--out:#CDE9EC;box-sizing:border-box}
 :root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
@@ -12,7 +12,7 @@ html,body{height:100%}body{background:var(--out);display:grid;place-items:center
 #app{width:390px;height:844px;max-width:100%;max-height:100%;background:var(--bg);position:relative;overflow:hidden;border-radius:28px;box-shadow:0 20px 60px #0003}
 @media(max-width:430px){#app{border-radius:0;width:100%;height:100%}}
 #screen{height:100%;overflow-y:auto;padding:56px 22px 110px}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}h1{font-size:30px;line-height:1.15}h2{font-size:22px}
+h1,h2{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:600;letter-spacing:-.01em}h1{font-size:38px;line-height:1.02}h2{font-size:23px;line-height:1.15}
 .sub{color:var(--mut);font-size:14px;margin-top:6px}
 .card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
 .rise{animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -81,6 +81,29 @@ label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:1
 .breath{animation:bh 5s ease-in-out infinite;transform-origin:165px 250px}@keyframes bh{50%{transform:scale(1.035)}}
 .orb{margin:10px auto 0;width:54px;height:54px;border-radius:50%;background:#8FD0C4;animation:orb 10s ease-in-out infinite}@keyframes orb{40%,60%{transform:scale(1.5)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#screen{background:radial-gradient(circle at 105% -3%,#FFCF8E 0 70px,#FFE6BC99 120px,transparent 220px),radial-gradient(circle at -15% 34%,#CBE8E4aa 0,transparent 200px),radial-gradient(circle at 115% 72%,#FAD3CFaa 0,transparent 210px),var(--bg) local}
+:root[data-theme=dark] #screen{background:radial-gradient(circle at 105% -3%,#6E6045 0,transparent 220px),var(--bg) local}
+.card{border:0;border-radius:26px;box-shadow:0 8px 26px #8A6A3A17}
+.btn{border-radius:99px;background:#2F5D50;color:#FFF9EC;box-shadow:0 8px 20px #2F5D5040}
+.chk{border-width:1.5px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%)}
+.done .chk{background:var(--c)}
+#m{background:radial-gradient(circle at 100% 12%,#F8CFCB99 0 40px,transparent 41px),radial-gradient(circle at 0 70%,#B9D3BC88 0 62px,transparent 63px),#FBF4E6;padding:30px 24px 16px}
+.stage{position:relative;flex:1;min-height:300px;margin:16px 0 14px}
+.stage:before{content:'';position:absolute;inset:34px -12px auto;aspect-ratio:1;border:1px solid #17495C30;border-radius:50%}
+.frame{position:absolute;inset:0 6px;isolation:isolate;transform:translateZ(0);margin:0;min-height:0;border-radius:999px 999px 30px 30px;box-shadow:0 20px 44px #7A5A3A30}
+.welcome-art{height:455px;margin:18px -22px 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
+.welcome-art svg{width:100%;height:100%;display:block}
+#m h2{font-size:30px;font-style:italic;line-height:1.1}
+.kick{font-size:10px}
+.hero{height:190px;border-radius:30px;box-shadow:0 12px 28px #17495C2b}
+.thumb{border-radius:999px 999px 18px 18px;box-shadow:0 6px 16px #7A5A3A26}
+nav{border:0;box-shadow:0 10px 30px #17495C26}
+.fall{animation:fall 9s ease-in-out infinite}@keyframes fall{50%{transform:translate(-12px,20px)}}
+.bob,.sway,.breath{transform-box:fill-box;transform-origin:center}.sway{transform-origin:right top}.breath{transform-origin:center bottom}
+@keyframes sway{50%{transform:rotate(1.8deg)}}@keyframes roll{50%{transform:translateX(24px)}}@keyframes bh{50%{transform:scale(1.025)}}
+.w1{animation:roll 9s ease-in-out infinite}.w2{animation:roll 7s ease-in-out infinite reverse}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
@@ -110,12 +133,12 @@ const doneOn=d=>{const a=S.log[f(d)]||[];return due(d).filter(h=>a.includes(h.id
 function toggleH(id){const k=f(new Date()),a=S.log[k]=S.log[k]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render(true)}
 function ratio(d){const t=due(d).length;return t?doneOn(d)/t:0}
 function streak(){let n=0;for(let i=0;i<365;i++){const d=ago(i);if(!due(d).length)continue;if(doneOn(d))n++;else if(i)break}return n}
-const welcome=()=>`<div class="rise"><h1>A brighter tide<br>is on its way.</h1><p class="sub">Change gently, one small wave at a time. A missed day is just a pause.</p><div class="frame" style="height:430px;flex:none">${art(0)}</div></div>
+const welcome=()=>`<div class="rise"><h1>A brighter tide<br>is on its way.</h1><p class="sub">Change gently, one small wave at a time. A missed day is just a pause.</p><div class="welcome-art">${art(0)}</div></div>
 <div style="position:absolute;left:22px;right:22px;bottom:30px"><button class="btn" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
 let mi=0;
 function moment(kind,i){S.mi=i??((S.mi??-1)+1)%ART.length;mi=S.mi;save();const a=ART[mi],e=$('#m');
 const head={open:'A little hope',back:'Welcome back',break:'Take a breath',see:'Hope moment'}[kind];
-e.innerHTML=`<div class="kick"><span>${head}</span><span>${mi+1} / ${ART.length}</span></div><div class="frame">${art(mi)}</div><div class="kick" style="justify-content:center">${a[0]}</div><h2 style="margin-top:8px">${a[1]}</h2>${kind==='break'?'<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">Breathe in as it grows, out as it settles.</p>':''}<button class="btn" id="mc" onclick="closeM()">${kind==='break'?'I feel ready':'Continue'}</button><button class="ghost" onclick="moment('${kind}',${(mi+1)%ART.length})">Show me another</button>`;
+e.innerHTML=`<div class="kick"><span>${head}</span><span>${mi+1} / ${ART.length}</span></div><div class="stage"><div class="frame">${art(mi)}</div></div><div class="kick" style="justify-content:center">${a[0]}</div><h2 style="margin-top:8px">${a[1]}</h2>${kind==='break'?'<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">Breathe in as it grows, out as it settles.</p>':''}<button class="btn" id="mc" onclick="closeM()">${kind==='break'?'I feel ready':'Continue'}</button><button class="ghost" onclick="moment('${kind}',${(mi+1)%ART.length})">Show me another</button>`;
 e.hidden=false;e.scrollTop=0;$('#screen').inert=$('#nav').inert=true;$('#mc').focus({preventScroll:true})}
 function closeM(){$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
 let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5&&S.welcomed){render(true);moment('back')}});
@@ -149,7 +172,7 @@ function reset(){if(armed!=='reset'){armed='reset';render(true);return}try{local
 function progress(){const days=[...Array(7)].map((_,i)=>ago(6-i));let act=0;for(let i=0;i<30;i++)if(ratio(ago(i))>0)act++;
 const note=S.sample?'<p class="sub">Includes sample history for this demo.</p>':'';
 return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>${note}
-<h2 style="margin-top:20px">Hope gallery</h2><div class="gal">${ART.map((a,i)=>`<button class="thumb" onclick="moment('see',${i})" aria-label="${a[0]}">${art(i).replaceAll('id="s','id="g').replaceAll('url(#s','url(#g')}</button>`).join('')}</div>
+<h2 style="margin-top:20px">Hope gallery</h2><div class="gal">${ART.map((a,i)=>`<button class="thumb" onclick="moment('see',${i})" aria-label="${a[0]}">${art(i,true)}</button>`).join('')}</div>
 <div class="card rise" style="margin-top:20px"><h2>This week</h2><div class="bars">${days.map((d,i)=>`<div class="bar" style="height:${Math.max(ratio(d),.05)*100}%;animation-delay:${i*.08}s"></div>`).join('')}</div><div style="display:flex">${days.map(d=>`<div class="bl">${d.toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.1s"><h2>Last 5 weeks</h2><div class="grid">${[...Array(35)].map((_,i)=>{const r=ratio(ago(34-i));return`<div class="cell" style="animation-delay:${i*.02}s;background:${r?'var(--foam)':'var(--line)'};opacity:${r?.35+r*.65:1}"></div>`}).join('')}</div></div>
 <div class="card rise" style="margin-top:14px;animation-delay:.2s"><div class="nm">${act} of the last 30 days</div><div class="nt">You showed up. That’s what builds a tide.</div></div>`}
