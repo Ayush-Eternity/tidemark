@@ -2,234 +2,112 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidemark</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Patrick+Hand&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="A calm habit tracker. A missed day is a pause, not a failure.">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=DM+Sans:wght@400;500;600&family=Kalam&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFF7E9;--card:#FFFDF8;--ink:#17495C;--mut:#52747F;--foam:#8FD0C4;--sand:#FFD98A;--glass:#BDE4EE;--line:#F0E2C8;--out:#CDE9EC;box-sizing:border-box}
-:root[data-theme=dark]{--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12262D;--card:#1B343D;--ink:#E8F1EC;--mut:#9DB8BF;--foam:#6FA98A;--sand:#8C7F5E;--glass:#4B7A8E;--line:#2A4852;--out:#0B181D}}
+:root{--bg:#F9E5CB;--card:#FDF1DF;--ink:#34495A;--mut:#566D77;--foam:#7FA79B;--glass:#B7CCD0;--sand:#EFD5B0;--line:#E6D0B0;--out:#9CC3C2;box-sizing:border-box}
+:root[data-theme=dark]{--bg:#41525F;--card:#4D606D;--ink:#F9E5CB;--mut:#C3D0D2;--foam:#7FA79B;--glass:#6A8796;--line:#617481;--out:#2F3E49}
 *{box-sizing:border-box;margin:0;font-family:'DM Sans',system-ui,sans-serif}
 html,body{height:100%}body{background:var(--out);display:grid;place-items:center;color:var(--ink)}
 #app{width:390px;height:844px;max-width:100%;max-height:100%;background:var(--bg);position:relative;overflow:hidden;border-radius:28px;box-shadow:0 20px 60px #0003}
 @media(max-width:430px){#app{border-radius:0;width:100%;height:100%}}
-#screen{height:100%;overflow-y:auto;padding:56px 22px 110px}
-h1,h2{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:600;letter-spacing:-.01em}h1{font-size:38px;line-height:1.02}h2{font-size:23px;line-height:1.15}
+#screen{height:100%;overflow-y:auto;padding:168px 22px 110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 200' preserveAspectRatio='none'%3E%3Cpath fill='%237FA79B' d='M0 0H390V150C330 190 290 120 215 145S90 195 0 140Z'/%3E%3Cpath fill='%236F93A8' d='M0 0H390V118C320 160 270 90 200 120S80 158 0 108Z'/%3E%3Cpath fill='%23718591' d='M0 0H390V86C325 125 255 62 185 92S75 120 0 76Z'/%3E%3Cpath fill='%23415566' d='M0 0H390V55C310 95 250 35 170 64S65 82 0 48Z'/%3E%3C/svg%3E") top/100% 200px no-repeat local,var(--bg)}
+h1,h2,#m h2,.row-on,.kick{font-family:'Patrick Hand','Comic Neue',cursive;font-weight:400;letter-spacing:.01em}
+h1{font-size:38px;line-height:1.02}h2{font-size:23px;line-height:1.15}
 .sub{color:var(--mut);font-size:14px;margin-top:6px}
-.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
-.rise{animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card{background:var(--card);border:0;border-radius:26px;padding:16px;box-shadow:0 8px 26px #8A6A3A17}
+.card.rise,#screen>.card{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none;border-radius:38px 28px 42px 30px/30px 40px 28px 40px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 button{border:0;cursor:pointer;color:inherit;background:none}
-.btn{background:var(--ink);color:var(--bg);border-radius:16px;padding:16px;width:100%;font-weight:600;font-size:16px;min-height:48px}
-:root[data-theme=dark] .btn{background:var(--foam);color:#12262D}
-.ghost{color:var(--mut);padding:14px;width:100%;font-size:14px}
+.btn{background:#415566;color:#F9E5CB;border-radius:40px 34px 44px 36px/32px 40px 30px 38px;padding:16px;width:100%;font-weight:600;font-size:16px;min-height:48px}
+:root[data-theme=dark] .btn{background:#F9E5CB;color:#34495A}
+.ghost{color:var(--mut);padding:14px;width:100%;font-size:14px;min-height:44px}
 .row{display:flex;align-items:center;gap:14px}.grow{flex:1}
 .hab{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px}
-.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;transition:.25s;flex:none}
+.item .card.hab{background:none;box-shadow:none;border-radius:0;margin-top:0;padding:18px 70px 18px 2px;border-bottom:1px solid #17495C1c}
+#screen>.card.row{background:none;box-shadow:none;border-radius:0;padding:8px 0}
+.item{position:relative}.ir{position:relative}
+.chk{width:44px;height:44px;border-radius:48% 52% 55% 45%;border:1.5px solid var(--c);display:grid;place-items:center;transition:.25s;flex:none;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%)}
 .done .chk{background:var(--c);animation:pop .35s}.done .chk:after{content:'✓';color:#12262D;font-weight:700}
 .done .nm{opacity:.55;text-decoration:line-through}
+.st-m .chk{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.st-r .chk{border-style:dashed;opacity:.8}.st-r .chk:after{content:'';width:14px;height:2px;border-radius:2px;background:var(--c)}
 @keyframes pop{50%{transform:scale(1.2)}}
-.nm{font-weight:600}.nt{font-size:13px;color:var(--mut)}
+.nm{font-weight:600}.nt{font-size:13px;color:var(--mut)}.nm,.nt{overflow-wrap:anywhere}
+.edit{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:48px;min-height:44px;font-size:22px;line-height:1;letter-spacing:.08em;color:var(--mut)}
+.opts{background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:26px;padding:6px 14px 12px;margin:2px 0 8px}
+.opts input[type=text]{margin-top:10px;padding:12px 14px;font-size:15px}
 .ring{transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
-nav{position:absolute;left:18px;right:18px;bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:26px;display:flex;padding:6px;box-shadow:0 8px 24px #0002}
+nav{position:absolute;left:18px;right:18px;bottom:18px;border:0;border-radius:99px;display:flex;padding:6px;box-shadow:0 10px 30px #17495C26;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}
 nav[hidden]{display:none}
-nav button{flex:1;padding:12px 0;border-radius:20px;font-size:13px;color:var(--mut);min-height:48px;transition:.25s}
+nav button{flex:1;padding:12px 0;border-radius:99px;font-size:13px;color:var(--mut);min-height:48px;transition:.25s}
 nav button.on{background:var(--glass);color:var(--ink);font-weight:600}
-input[type=text],input[type=time],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;color:var(--ink);margin-top:8px}
+input[type=text],input[type=time],textarea{width:100%;border:0;border-radius:26px 20px 28px 22px/22px 28px 20px 26px;background:var(--card);box-shadow:0 5px 16px #34495a14;padding:14px;font-size:16px;color:var(--ink);margin-top:8px}
 label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:18px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:44px}
-.chip.on{background:var(--foam);color:#12262D;border-color:var(--foam)}
+.chip{padding:10px 16px;border-radius:99px;border:0;background:var(--card);font-size:14px;min-height:44px}
+.chip.on{background:var(--foam);color:#12262D}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink)}
 .bars{display:flex;gap:10px;align-items:flex-end;height:120px;margin-top:14px}
-.bar{flex:1;background:var(--foam);border-radius:10px;transform-origin:bottom;animation:grow .8s both;min-height:6px}
+.bar{flex:1;background:var(--foam);border-radius:40px 40px 14px 14px;transform-origin:bottom;animation:grow .8s both;min-height:6px}
+.bar.rs{background:transparent;border:2px dashed var(--foam)}
 @keyframes grow{from{transform:scaleY(0)}}
 .bl{flex:1;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.cell{aspect-ratio:1;border-radius:8px;background:var(--line);animation:fade .8s both}
+.cell{aspect-ratio:1;border-radius:50%;background:var(--line);animation:fade .8s both;display:grid;place-items:center;font-size:11px;color:var(--mut)}
 @keyframes fade{from{opacity:0}}
+.cf{background:var(--foam)!important;color:#12262D}.cm2{background:color-mix(in srgb,var(--foam) 40%,transparent)!important}.cr{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--foam)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.msr{display:flex;gap:12px;align-items:center;margin-top:12px}.dot{width:14px;height:14px;border-radius:50%;background:var(--foam);flex:none}.dot.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mut)}
 .tg{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:.25s;flex:none}
 .tg:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);transition:.25s;box-shadow:0 1px 4px #0003}
 .tg.on{background:var(--foam)}.tg.on:after{left:25px}
-.wave{position:absolute;left:0;right:0;bottom:0;height:300px;overflow:hidden}
-.wave svg{width:200%;animation:drift 12s linear infinite}@keyframes drift{to{transform:translateX(-50%)}}
-.gl{position:absolute;border-radius:40% 60% 55% 45%;animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
-.breathe{animation:br 3.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.03)}}
-#toast{position:absolute;left:50%;top:20px;transform:translate(-50%,-80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;transition:.4s;z-index:9}
+#toast{position:absolute;left:50%;top:20px;transform:translate(-50%,-80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;transition:.4s;z-index:9;max-width:92%;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 #screen.still *:not(.chk,.wave svg,.gl,.breathe){animation:none!important}
-.item{position:relative}.item .hab{padding-right:70px}
-.edit{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:48px;min-height:44px;font-size:13px;color:var(--mut)}
-.nm,.nt{overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-#screen{background:linear-gradient(180deg,#FFE3A8 0,var(--bg) 230px) local}
-:root[data-theme=dark] #screen{background:linear-gradient(180deg,#24505C 0,var(--bg) 230px) local}
-#m{position:absolute;inset:0;z-index:8;background:#FFF7E9;color:#17495C;display:flex;flex-direction:column;padding:34px 22px 22px;overflow-y:auto;animation:fade .5s both}
+.nv{animation:nv .55s cubic-bezier(.2,.7,.2,1)}@keyframes nv{from{opacity:0;transform:translateY(10px)}}
+/* hope moments and voyage */
+#m{position:absolute;inset:0;z-index:8;background:radial-gradient(circle at 100% 12%,#F8CFCB99 0 40px,transparent 41px),radial-gradient(circle at 0 70%,#B9D3BC88 0 62px,transparent 63px),#F9E4CA;color:#34495A;display:flex;flex-direction:column;padding:30px 24px 16px;overflow-y:auto;animation:fade .5s both}
 #m[hidden]{display:none}
-.kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;display:flex;justify-content:space-between}
-.frame{flex:1;min-height:230px;margin:16px 0;border-radius:180px 180px 24px 24px;overflow:hidden;box-shadow:0 14px 34px #17495C33}
-.frame svg,.hero svg,.thumb svg{width:100%;height:100%;display:block}
-#m h2{font-size:27px;line-height:1.2;text-align:center;font-weight:500}
-#m .btn{background:#17495C;color:#FFF7E9;margin-top:16px}#m .ghost{color:#52747F;padding:10px}
-.hero{display:block;width:100%;height:150px;border-radius:22px;overflow:hidden;position:relative;margin-top:14px;padding:0}
-.hero span{position:absolute;left:12px;bottom:12px;background:#FFFDF8EE;color:#17495C;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600}
-.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.thumb{aspect-ratio:3/4;border-radius:60px 60px 12px 12px;overflow:hidden;padding:0}
-.w1{animation:roll 7s linear infinite}.w2{animation:roll 5s linear infinite reverse}@keyframes roll{to{transform:translateX(150px)}}
-.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
-.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes sway{50%{transform:rotate(5deg)}}
-.glow{animation:gl 4s ease-in-out infinite}@keyframes gl{50%{opacity:.4}}
-.breath{animation:bh 5s ease-in-out infinite;transform-origin:165px 250px}@keyframes bh{50%{transform:scale(1.035)}}
-.orb{margin:10px auto 0;width:54px;height:54px;border-radius:50%;background:#8FD0C4;animation:orb 10s ease-in-out infinite}@keyframes orb{40%,60%{transform:scale(1.5)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
-#screen{background:radial-gradient(circle at 105% -3%,#FFCF8E 0 70px,#FFE6BC99 120px,transparent 220px),radial-gradient(circle at -15% 34%,#CBE8E4aa 0,transparent 200px),radial-gradient(circle at 115% 72%,#FAD3CFaa 0,transparent 210px),var(--bg) local}
-:root[data-theme=dark] #screen{background:radial-gradient(circle at 105% -3%,#6E6045 0,transparent 220px),var(--bg) local}
-.card{border:0;border-radius:26px;box-shadow:0 8px 26px #8A6A3A17}
-.btn{border-radius:99px;background:#2F5D50;color:#FFF9EC;box-shadow:0 8px 20px #2F5D5040}
-.chk{border-width:1.5px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%)}
-.done .chk{background:var(--c)}
-#m{background:radial-gradient(circle at 100% 12%,#F8CFCB99 0 40px,transparent 41px),radial-gradient(circle at 0 70%,#B9D3BC88 0 62px,transparent 63px),#FBF4E6;padding:30px 24px 16px}
+#m h2{font-size:30px;line-height:1.1;text-align:center}
+#m .btn{background:#425567;color:#F9E4CA;margin-top:16px}#m .ghost{color:#52747F;padding:10px}
+.kick{font-size:10px;letter-spacing:.28em;text-transform:uppercase;display:flex;justify-content:space-between}
 .stage{position:relative;flex:1;min-height:300px;margin:16px 0 14px}
 .stage:before{content:'';position:absolute;inset:34px -12px auto;aspect-ratio:1;border:1px solid #17495C30;border-radius:50%}
-.frame{position:absolute;inset:0 6px;isolation:isolate;transform:translateZ(0);margin:0;min-height:0;border-radius:165px 165px 30px 30px;box-shadow:0 20px 44px #7A5A3A30}
+.frame{position:absolute;inset:0 6px;isolation:isolate;transform:translateZ(0);border-radius:165px 165px 60px 60px;overflow:hidden;box-shadow:0 20px 44px #7A5A3A30}
+.frame svg,.hero svg,.thumb svg,.welcome-art svg{width:100%;height:100%;display:block}
 .welcome-art{height:455px;margin:18px -22px 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
-.welcome-art svg{width:100%;height:100%;display:block}
-#m h2{font-size:30px;font-style:italic;line-height:1.1}
-.kick{font-size:10px}
-.hero{height:190px;border-radius:30px;box-shadow:0 12px 28px #17495C2b}
-.thumb{border-radius:54px 54px 18px 18px;box-shadow:0 6px 16px #7A5A3A26}
-nav{border:0;box-shadow:0 10px 30px #17495C26}
-.fall{animation:fall 9s ease-in-out infinite}@keyframes fall{50%{transform:translate(-12px,20px)}}
-.bob,.sway,.breath{transform-box:fill-box;transform-origin:center}.sway{transform-origin:right top}.breath{transform-origin:center bottom}
-@keyframes sway{50%{transform:rotate(1.8deg)}}@keyframes roll{50%{transform:translateX(24px)}}@keyframes bh{50%{transform:scale(1.025)}}
-.w1{animation:roll 9s ease-in-out infinite}.w2{animation:roll 7s ease-in-out infinite reverse}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
+.hero{display:block;width:calc(100% + 44px);height:250px;margin:14px -22px 6px;position:relative;padding:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 18%,#000 80%,transparent);mask:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+.hero span{position:absolute;left:22px;bottom:44px;background:#FFFDF8EE;color:#17495C;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.thumb{aspect-ratio:3/4;border-radius:54px 54px 34px 34px;overflow:hidden;padding:0;box-shadow:0 6px 16px #7A5A3A26}
+.row-on{display:block;width:100%;text-align:left;margin-top:14px;padding:6px 2px;font-size:22px;text-decoration:underline;text-underline-offset:5px;min-height:44px}
+.w1{animation:roll 9s ease-in-out infinite}.w2{animation:roll 7s ease-in-out infinite reverse}@keyframes roll{50%{transform:translateX(24px)}}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:right top}@keyframes sway{50%{transform:rotate(1.8deg)}}
+.glow{animation:gl 4s ease-in-out infinite}@keyframes gl{50%{opacity:.4}}
+.breath{animation:bh 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes bh{50%{transform:scale(1.025)}}
+.bob{transform-box:fill-box;transform-origin:center}
+.orb{margin:10px auto 0;width:54px;height:54px;border-radius:50%;background:#82A795;animation:orb 10s ease-in-out infinite}@keyframes orb{40%,60%{transform:scale(1.5)}}
 #m.voy:not([hidden]){display:block}#m.voy{padding:0;overflow:hidden;background:#F9E5CB}
-
-.pen{fill:none;stroke:#fff;stroke-linecap:butt;stroke-dasharray:100 101;stroke-dashoffset:100;animation:write 1.5s cubic-bezier(.4,0,.3,1) forwards}@keyframes write{to{stroke-dashoffset:0}}
-.cur{fill:none;stroke:#EAF4EF;stroke-width:2.5;stroke-linecap:round;opacity:.38;stroke-dasharray:46 130 18 160;animation:cur 6s linear infinite}@keyframes cur{to{stroke-dashoffset:-354}}
-#bt{animation:rowb 3.2s ease-in-out infinite}@keyframes rowb{0%,100%{transform:translateY(5px)}45%{transform:translateY(-9px)}}
-.oarL{transform-origin:408px 1520px;animation:oL 3.2s ease-in-out infinite}.oarR{transform-origin:536px 1505px;animation:oR 3.2s ease-in-out infinite}
-@keyframes oL{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-15deg)}}@keyframes oR{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(15deg)}}
-.ripl{transform-origin:468px 1530px;animation:rp 3.2s ease-in-out infinite}@keyframes rp{0%{opacity:0;transform:translateY(-14px)}35%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
-#m .vb{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:auto;padding:12px 34px;background:#415566;color:#F9E5CB;margin:0;box-shadow:none;animation:fade 1s 8s both}
-@media(prefers-reduced-motion:reduce){.pen{stroke-dashoffset:0}.ripl{opacity:1}}
-.row-on{display:block;width:100%;text-align:left;margin-top:14px;padding:6px 2px;font:italic 500 22px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:5px}
-.item .card.hab{background:none;box-shadow:none;border-radius:0;margin-top:0;padding:18px 70px 18px 2px;border-bottom:1px solid #17495C1c}
-.item .edit{right:0}
-.hero{margin:14px -22px 6px;width:calc(100% + 44px);height:220px;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(transparent,#000 18%,#000 80%,transparent);mask:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
-.hero span{left:22px;bottom:44px}
-#screen>.card.row{background:none;box-shadow:none;padding:8px 0}
-nav{border-radius:99px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}nav button{border-radius:99px}
-:root,:root[data-theme=light]{--bg:#F9E5CB;--card:#FDF1DF;--ink:#34495A;--mut:#566D77;--foam:#7FA79B;--glass:#B7CCD0;--sand:#EFD5B0;--line:#E6D0B0;--out:#9CC3C2}
-:root[data-theme=dark]{--bg:#41525F;--card:#4D606D;--ink:#F9E5CB;--mut:#C3D0D2;--foam:#7FA79B;--glass:#6A8796;--line:#617481;--out:#2F3E49}
-#screen,:root[data-theme=dark] #screen{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 200' preserveAspectRatio='none'%3E%3Cpath fill='%237FA79B' d='M0 0H390V150C330 190 290 120 215 145S90 195 0 140Z'/%3E%3Cpath fill='%236F93A8' d='M0 0H390V118C320 160 270 90 200 120S80 158 0 108Z'/%3E%3Cpath fill='%23718591' d='M0 0H390V86C325 125 255 62 185 92S75 120 0 76Z'/%3E%3Cpath fill='%23415566' d='M0 0H390V55C310 95 250 35 170 64S65 82 0 48Z'/%3E%3C/svg%3E") top/100% 200px no-repeat local,var(--bg)}
-#screen{padding-top:168px}
-.btn,:root[data-theme=dark] .btn{background:#415566;color:#F9E5CB}
-:root[data-theme=dark] .btn{background:#F9E5CB;color:#34495A}
-
 #ov{position:absolute;inset:0;width:100%;height:100%}
-.cur2{animation:cur 7s linear infinite}
-h1,h2,#m h2,.row-on,.kick{font-family:'Patrick Hand','Comic Neue',cursive;font-style:normal;font-weight:400;letter-spacing:.01em}
-.card.rise,#screen>.card{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none;border-radius:38px 28px 42px 30px/30px 40px 28px 40px}
-.item .card.hab,#screen>.card.row{background:none;border-radius:0}
-input[type=text],input[type=time],textarea{border:0;border-radius:26px 20px 28px 22px/22px 28px 20px 26px;background:var(--card);box-shadow:0 5px 16px #34495a14}
-.chip{border:0;background:var(--card)}.chip.on{background:var(--foam)}
-.btn{border-radius:40px 34px 44px 36px/32px 40px 30px 38px}
-.bar{border-radius:40px 40px 14px 14px}.cell{border-radius:50%}
-.hero{height:250px}.chk{border-radius:48% 52% 55% 45%}
-.frame{border-radius:165px 165px 60px 60px}.thumb{border-radius:54px 54px 34px 34px}
-.nv{animation:nv .55s cubic-bezier(.2,.7,.2,1)}@keyframes nv{from{opacity:0;transform:translateY(10px)}}
-#screen .rise{animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-#m:not(.voy){background:#F9E4CA;color:#34495A}#m .btn{background:#425567;color:#F9E4CA}.orb{background:#82A795}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.pen{stroke-dashoffset:0}}
-
-
-.ink{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:none;stroke-dasharray:1 2;stroke-dashoffset:1.01;opacity:0;animation:ink .55s cubic-bezier(.45,0,.35,1) forwards}
+.cur{fill:none;stroke:#EAF4EF;stroke-linecap:round;stroke-width:2.2;opacity:.34;stroke-dasharray:90 170 40 200;animation:cur2k 7s linear infinite}@keyframes cur2k{to{stroke-dashoffset:-500}}
+.cur2{animation:cur2k 7s linear infinite}
+.ink{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.01;opacity:0;animation:ink .55s cubic-bezier(.45,0,.35,1) forwards}
 @keyframes ink{1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-.cur{stroke-width:2.2;opacity:.34;stroke-dasharray:90 170 40 200;animation-name:cur2k;animation-timing-function:linear;animation-iteration-count:infinite}@keyframes cur2k{to{stroke-dashoffset:-500}}
-#bt{animation:rowb 4s cubic-bezier(.45,0,.55,1) infinite}.oarL{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.oarR{animation-duration:4s;animation-timing-function:cubic-bezier(.45,0,.55,1)}.ripl{animation-duration:4s}
-@media(prefers-reduced-motion:reduce){.ink{stroke-dashoffset:0;opacity:1}}
+#bt{animation:rowb 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes rowb{0%,100%{transform:translateY(5px)}45%{transform:translateY(-9px)}}
+.oarL{transform-origin:408px 1520px;animation:oL 4s cubic-bezier(.45,0,.55,1) infinite}.oarR{transform-origin:536px 1505px;animation:oR 4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes oL{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-15deg)}}@keyframes oR{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(15deg)}}
+.ripl{transform-origin:468px 1530px;animation:rp 4s ease-in-out infinite}@keyframes rp{0%{opacity:0;transform:translateY(-14px)}35%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+#m .vb{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:auto;padding:12px 34px;background:#415566;color:#F9E5CB;margin:0;box-shadow:none;animation:fade 1s 8s both}
+html[lang=hi] *{font-family:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif}
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] #m h2,html[lang=hi] .row-on,html[lang=hi] .kick{font-family:'Kalam','Noto Sans Devanagari',cursive;letter-spacing:0;line-height:1.3}
+html[lang=hi] .kick{text-transform:none;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ink{stroke-dashoffset:0;opacity:1}.ripl{opacity:1}}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
+<script src="i18n.js"></script>
 <script src="hope.js"></script>
 <script src="voyage.js"></script>
-<script>
-const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
-const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
-function seed(){const h=[{id:1,name:'Morning walk',note:'Ten minutes of daylight',c:COL[0]},{id:2,name:'Read 10 pages',note:'Before bed',c:COL[1]},{id:3,name:'Drink water',note:'A glass after waking',c:COL[2]}];
-const log={};for(let i=1;i<=34;i++){const a=[];h.forEach(x=>{if((i*7+x.id*3)%5!==0)a.push(x.id)});if(i!==1&&i%9!==0)log[f(ago(i))]=a;}
-return{welcomed:false,habits:h,log,p:{remind:true,streak:false,dark:null,tone:'Gentle'},v:2,sample:true}}
-let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
-if(S.v!==2){S.v=2;S.sample=true;if(!S.p.dark)S.p.dark=null;S.habits.forEach(h=>{if(h.id>1e12)h.created=f(new Date(h.id))})}
-S.habits.forEach(h=>{h.freq=h.freq||'Daily';h.time=h.time||'';h.created=h.created||''});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const blank=()=>({id:null,name:'',c:COL[0],freq:'Daily',time:'08:00',note:''});
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let view=S.welcomed?'today':'welcome',N=blank(),armed='';
-const $=s=>document.querySelector(s);
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function go(v){if(v==='new'&&(view!=='new'||N.id))N=blank();view=v;armed='';render();$('#screen').scrollTop=0}
-const sys=matchMedia('(prefers-color-scheme: dark)');
-const isDark=()=>S.p.dark??sys.matches;
-function theme(){document.documentElement.dataset.theme=isDark()?'dark':'light'}
-sys.addEventListener('change',theme);
-function due(d){const k=f(d),w=d.getDay();return S.habits.filter(h=>{if(h.created>k)return false;if(h.freq==='Weekdays')return w>0&&w<6;if(h.freq==='Weekly')return w===new Date((h.created||'2026-01-05')+'T12:00').getDay();return true})}
-const doneOn=d=>{const a=S.log[f(d)]||[];return due(d).filter(h=>a.includes(h.id)).length};
-function toggleH(id){const k=f(new Date()),a=S.log[k]=S.log[k]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render(true)}
-function ratio(d){const t=due(d).length;return t?doneOn(d)/t:0}
-function streak(){let n=0;for(let i=0;i<365;i++){const d=ago(i);if(!due(d).length)continue;if(doneOn(d))n++;else if(i)break}return n}
-const welcome=()=>`<div class="rise"><h1>A brighter tide<br>is on its way.</h1><p class="sub">Change gently, one small wave at a time. A missed day is just a pause.</p><div class="welcome-art">${art(0)}</div></div>
-<div style="position:absolute;left:22px;right:22px;bottom:30px"><button class="btn" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
-let mi=0;
-function moment(kind,i){cancelAnimationFrame(vr);$('#m').classList.remove('voy');S.mi=i??((S.mi??-1)+1)%ART.length;mi=S.mi;save();const a=ART[mi],e=$('#m');
-const head={open:'A little hope',back:'Welcome back',break:'Take a breath',see:'Hope moment'}[kind];
-e.innerHTML=`<div class="kick"><span>${head}</span><span>${mi+1} / ${ART.length}</span></div><div class="stage"><div class="frame">${art(mi)}</div></div><div class="kick" style="justify-content:center">${a[0]}</div><h2 style="margin-top:8px">${a[1]}</h2>${kind==='break'?'<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">Breathe in as it grows, out as it settles.</p>':''}<button class="btn" id="mc" onclick="closeM()">${kind==='break'?'I feel ready':'Continue'}</button><button class="ghost" onclick="moment('${kind}',${(mi+1)%ART.length})">Show me another</button>`;
-e.hidden=false;e.scrollTop=0;$('#screen').inert=$('#nav').inert=true;$('#mc').focus({preventScroll:true})}
-function closeM(){cancelAnimationFrame(vr);$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
-let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5&&S.welcomed){render(true);moment('back')}});
-const sched=h=>[h.freq==='Weekly'?'Weekly, '+new Date((h.created||'2026-01-05')+'T12:00').toLocaleDateString('en',{weekday:'long'}):h.freq,S.p.remind&&h.time].filter(Boolean).join(' · ');
-function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.habits.filter(h=>!list.includes(h)),t=list.length,n=doneOn(now),C=276.5,off=C*(1-(t?n/t:0));
-const hr=now.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-const m=!t?'Nothing due today.':n===t?'All done. Rest well.':n?'Steady progress. That counts.':due(ago(1)).length&&!doneOn(ago(1))?'Yesterday was a pause. Today is a new tide.':'A fresh tide. Begin whenever you’re ready.';
-const k=streak();
-const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
-return`<h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
-<div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
-<button class="row-on" onclick="voyage()">Row for a quiet minute</button>
-<button class="hero rise" onclick="moment('break')" aria-label="Take a hope break">${art((new Date().getDate())%ART.length)}<span>Take a hope break</span></button>
-${list.map((h,i)=>card(h,i,true)).join('')}
-${rest.length?'<label style="margin-top:26px">Not due today</label>'+rest.map((h,i)=>card(h,i,false)).join(''):''}
-${S.habits.length?'':'<p class="sub" style="margin-top:30px">No habits yet. Add your first one.</p>'}`}
-function newh(){return`<h1 class="rise">${N.id?'Edit habit':'New habit'}</h1><p class="sub">Start small. Keep it kind.</p>
-<label for="nm">Name</label><input type="text" id="nm" maxlength="60" value="${esc(N.name)}" placeholder="e.g. Stretch for 5 minutes" oninput="N.name=this.value">
-<label>Colour</label><div class="chips">${COL.map((c,i)=>`<button class="sw ${N.c===c?'on':''}" style="background:${c}" aria-label="${['Green','Blue','Amber','Rose'][i]}" aria-pressed="${N.c===c}" onclick="N.c='${c}';render(true)"></button>`).join('')}</div>
-<label>Frequency</label><div class="chips">${['Daily','Weekdays','Weekly'].map(x=>`<button class="chip ${N.freq===x?'on':''}" aria-pressed="${N.freq===x}" onclick="N.freq='${x}';render(true)">${x}</button>`).join('')}</div>
-<label for="tm">Gentle reminder (preview only, no notifications yet)</label><input type="time" id="tm" value="${esc(N.time)}" oninput="N.time=this.value">
-<label for="nt">Your intention (optional)</label><textarea id="nt" rows="2" maxlength="140" placeholder="Why does this matter to you?" oninput="N.note=this.value">${esc(N.note)}</textarea>
-<button class="btn" style="margin-top:24px" onclick="saveH()">${N.id?'Save changes':'Save habit'}</button>
-${N.id?`<button class="ghost" onclick="delH()">${armed==='del'?'Tap again to delete':'Delete habit'}</button><button class="ghost" style="padding-top:4px" onclick="go('today')">Cancel</button>`:''}`}
-function editH(id){N={...S.habits.find(h=>h.id===id)};view='new';armed='';render();$('#screen').scrollTop=0}
-function saveH(){const name=N.name.trim();if(!name){toast('Give your habit a name first');return}
-const data={name,note:N.note.trim(),c:N.c,freq:N.freq,time:N.time},isNew=!N.id;
-if(isNew)S.habits.push({id:Date.now(),created:f(new Date()),...data});else Object.assign(S.habits.find(h=>h.id===N.id),data);
-save();N=blank();toast(isNew?'Habit added. One small step at a time.':'Changes saved.');go('today')}
-function delH(){if(armed!=='del'){armed='del';render(true);return}S.habits=S.habits.filter(h=>h.id!==N.id);save();N=blank();toast('Habit deleted.');go('today')}
-function reset(){if(armed!=='reset'){armed='reset';render(true);return}try{localStorage.removeItem(K)}catch(e){}S=seed();S.habits.forEach(h=>Object.assign(h,{freq:'Daily',time:'',created:''}));theme();go('welcome')}
-function progress(){const days=[...Array(7)].map((_,i)=>ago(6-i));let act=0;for(let i=0;i<30;i++)if(ratio(ago(i))>0)act++;
-const note=S.sample?'<p class="sub">Includes sample history for this demo.</p>':'';
-return`<h1 class="rise">Your rhythm</h1><p class="sub">Quiet days are part of the rhythm.</p>${note}
-<h2 style="margin-top:20px">Hope gallery</h2><div class="gal">${ART.map((a,i)=>`<button class="thumb" onclick="moment('see',${i})" aria-label="${a[0]}">${art(i,true)}</button>`).join('')}</div>
-<div class="card rise" style="margin-top:20px"><h2>This week</h2><div class="bars">${days.map((d,i)=>`<div class="bar" style="height:${Math.max(ratio(d),.05)*100}%;animation-delay:${i*.08}s"></div>`).join('')}</div><div style="display:flex">${days.map(d=>`<div class="bl">${d.toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('')}</div></div>
-<div class="card rise" style="margin-top:14px;animation-delay:.1s"><h2>Last 5 weeks</h2><div class="grid">${[...Array(35)].map((_,i)=>{const r=ratio(ago(34-i));return`<div class="cell" style="animation-delay:${i*.02}s;background:${r?'var(--foam)':'var(--line)'};opacity:${r?.35+r*.65:1}"></div>`}).join('')}</div></div>
-<div class="card rise" style="margin-top:14px;animation-delay:.2s"><div class="nm">${act} of the last 30 days</div><div class="nt">You showed up. That’s what builds a tide.</div></div>`}
-function settings(){const p=S.p,T=(k,l,s)=>`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">${l}</div><div class="nt">${s}</div></div><button class="tg ${p[k]?'on':''}" role="switch" aria-checked="${!!p[k]}" aria-label="${l}" onclick="S.p.${k}=!S.p.${k};save();theme();render(true)"></button></div>`;
-return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remind','Reminders','Show reminder times. No notifications yet')}${T('streak','Show streak counts','Off by default, no pressure')}${`<div class="card row" style="margin-top:12px"><div class="grow"><div class="nm">Dark appearance</div><div class="nt">${p.dark===null?'Following your device':'Easy on the eyes at night'}</div></div><button class="tg ${isDark()?'on':''}" role="switch" aria-checked="${isDark()}" aria-label="Dark appearance" onclick="S.p.dark=!isDark();save();theme();render(true)"></button></div>`}${''}
-<label>Notification tone</label><div class="chips">${['Gentle','Quiet','Cheerful'].map(x=>`<button class="chip ${p.tone===x?'on':''}" onclick="S.p.tone='${x}';save();render(true)">${x}</button>`).join('')}</div>
-<button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
-function render(still){if(!still){const q=$('#screen');q.classList.remove('nv');void q.offsetWidth;q.classList.add('nv')}$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
-nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
-theme();render();voyage();
-</script></body></html>
+<script src="app.js"></script>
+</body></html>

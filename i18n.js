@@ -1,0 +1,36 @@
+// All wording lives here. Step 2 adds hi and es with the same keys.
+let LANG='en';
+const L={en:{
+gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
+nd:'Nothing due today.',rest_all:'A rest day. That counts too.',all_done:'All done. Rest well.',prog:'Steady progress. That counts.',yp:'Yesterday was a pause. Today is a new tide.',fresh:'A fresh tide. Begin whenever you’re ready.',
+row:'Row for a quiet minute',brk:'Take a hope break',notdue:'Not due today',nohab:'No habits yet. Add your first one.',
+st_f:'As planned',st_m:'Small version',st_r:'Rest day',note_ph:'A note, only for you (optional)',more:'Options for {name}',editlbl:'Edit habit',
+streak:'{n} day{s} in a row',
+gr_q:'Has “{name}” become automatic?',gr_y:'Let it graduate',gr_n:'Not yet',gr_k:'Graduation',gr_l:'It lives in you now. Carry it lightly.',gr_btn:'This feels automatic now. Graduate it.',
+wb_t:'Welcome back.',wb_s:'No catching up, no tally. One small thing is enough today.',wb_b:'Done. That’s enough.',wb_try:'Try: coming back after a break',
+pz:'Taking a pause',pz_s:'Until {d}. Your habits will wait for you.',back_now:'Come back now',
+w_h:'A brighter tide is on its way.',w_s:'Change gently, one small wave at a time. A missed day is just a pause.',w_first:'Start with one small habit',w_demo:'Look around with sample habits',
+f_h:'Your first habit',f_s:'Pick something small enough to feel almost silly.',f_idea:'Need an idea?',
+n_h:'New habit',e_h:'Edit habit',n_s:'Start small. Keep it kind.',
+l_name:'Name',l_mn:'Small version, for low-energy days',l_col:'Colour',l_freq:'Frequency',l_time:'Gentle reminder (preview only, no notifications yet)',l_note:'Your intention (optional)',
+ph_name:'e.g. Stretch for 5 minutes',ph_mn:'e.g. One stretch',ph_note:'Why does this matter to you?',
+Daily:'Daily',Weekdays:'Weekdays',Weekly:'Weekly',
+save:'Save habit',savec:'Save changes',del:'Delete habit',del2:'Tap again to delete',cancel:'Cancel',need_name:'Give your habit a name first',
+added:'Habit added. One small step at a time.',saved:'Changes saved.',deleted:'Habit deleted.',
+tn_Gentle:'Logged. One small wave.',tn_Quiet:'Noted.',tn_Cheerful:'Nice one! That’s a wave.',
+rp_Gentle:'A gentle nudge: “{name}” whenever you’re ready.',rp_Quiet:'“{name}, after waking.”',rp_Cheerful:'Wave time! “{name}” is ready when you are.',
+p_h:'Your rhythm',p_s:'Quiet days are part of the rhythm.',p_samp:'Includes sample history for this demo.',p_clr:'Clear sample data',
+rf_h:'A quiet look back',rf_s:'This week, what felt true?',rf_sh:'Showing up',rf_sv:'The small version',rf_rw:'Resting well',rf_st:'Starting again',
+wk:'This week',mo:'Last 5 weeks',lg_f:'All done',lg_p:'Some',lg_r:'Rest',
+ms_h:'Milestones',ms_k:'Milestone',ms_first:'First wave',ms_first_l:'You showed up. That counts.',ms_w1:'A week of waves',ms_w1_l:'Seven days of showing up, gently.',ms_w3:'Thirty waves',ms_w3_l:'A tide is building.',ms_grad:'First graduation',ms_grad_l:'A habit that carries itself.',
+gh:'Graduated habits',gal:'Hope gallery',act:'{n} of the last 30 days',act_s:'You showed up. That’s what builds a tide.',
+s_h:'Settings',s_s:'Make it yours.',s_rem:'Reminders',s_rem_s:'Show reminder times. No notifications yet',s_str:'Show streak counts',s_str_s:'Off by default, no pressure',s_dark:'Dark appearance',s_dark_a:'Following your device',s_dark_b:'Easy on the eyes at night',
+s_tone:'Notification tone',s_prev:'Reminder preview',Gentle:'Gentle',Quiet:'Quiet',Cheerful:'Cheerful',
+s_pz:'Take a pause',s_pz_s:'Pausing never breaks anything.',pz1:'1 day',pz3:'3 days',pz7:'1 week',
+s_reset:'Reset demo data',s_reset2:'Tap again to erase everything',
+mh_open:'A little hope',mh_break:'Take a breath',mh_see:'Hope moment',m_ready:'I feel ready',m_cont:'Continue',m_more:'Show me another',m_breathe:'Breathe in as it grows, out as it settles.',
+nav_today:'Today',nav_add:'Add',nav_prog:'Progress',nav_set:'Settings',
+i1:'Drink a glass of water',i1m:'One sip counts',i2:'Take a short walk',i2m:'Step outside',i3:'Read a few pages',i3m:'One page',i4:'Stretch',i4m:'One stretch',
+vo_ok:'Step ashore'
+}};
+const t=(k,v)=>{let s=(L[LANG]&&L[LANG][k])??L.en[k]??k;if(v)for(const q in v)s=s.split('{'+q+'}').join(v[q]);return s};
