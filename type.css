@@ -1,8 +1,8 @@
 /* Type and paintings. Loaded last.
-   Newsreader (a reading serif) for headings, Atkinson Hyperlegible Next for the interface,
-   Shantell Sans (hand-drawn) only for the words on a hope moment. Sentence case everywhere. */
+   Instrument Serif for headings, Albert Sans for the interface,
+   Instrument Serif italic for the words on a hope moment. Sentence case everywhere. */
 :root{--bg:#FBF7EF;--card:#FFFDF9;--ink:#1F2A37;--mut:#5A6470;--line:#E9E1D2;--glass:#F0E9DB;--out:#E7E0D2;
---serif:'Newsreader','Iowan Old Style',Georgia,serif;--ui:'Atkinson Hyperlegible Next',system-ui,sans-serif;--hand:'Shantell Sans','Segoe Print',cursive}
+--serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--ui:'Albert Sans',system-ui,sans-serif;--hand:var(--serif)}
 :root[data-theme=dark]{--bg:#16212D;--card:#202D3B;--ink:#F4EEE2;--mut:#B3BDC8;--line:#324254;--glass:#2C3C4E;--out:#0D151E}
 html:not([lang=hi]) #app *{font-family:var(--ui)}
 html:not([lang=hi]) #app h1,html:not([lang=hi]) #app h2,html:not([lang=hi]) #app .row-on,html:not([lang=hi]) #app .stat b,html:not([lang=hi]) #app .sd b,html:not([lang=hi]) #app .tide span{font-family:var(--serif);font-optical-sizing:auto}

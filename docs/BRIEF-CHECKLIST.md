@@ -15,7 +15,7 @@ Checked against the full brief (sections 4 to 6 and 10) on 3 Dec 2026. "Done" me
 | Settings | Profile, account (name, email), notifications, reminders, appearance, privacy, help, Logout | Done. Email is optional and stays on the device. Log out returns to Welcome and keeps habits |
 | Settings | Sections Account, Preferences, About with help, privacy policy, terms | Done |
 | Design system | About five colours with HEX values | Done (`docs/DESIGN-SYSTEM.md`, `brief.css`) |
-| Design system | Two font families | Done (Newsreader, Atkinson Hyperlegible Next) |
+| Design system | Two font families | Done (Instrument Serif, Albert Sans) |
 | Design system | 8-point grid | Done (`--s1` to `--s5`) |
 | Components | Buttons, habit cards, progress, navigation, form fields, selection controls, toggles, headings, badges; default, selected, completed, disabled, pressed | Built in the app. Disabled states exist only on the not-due habit cards |
 | Accessibility | Contrast, readable sizes, 44 px targets, not colour alone, clear nav labels | Done |
