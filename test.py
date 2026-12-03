@@ -97,7 +97,7 @@ with sync_playwright() as p:
     ok('notification note',seen('No real notifications are sent yet'))
     pg.locator('.th',has_text='Dark').click();ok('dark theme',ev('document.documentElement.dataset.theme')=='dark');shot('settings_dark')
     pg.locator('.th',has_text='Light').click()
-    pg.locator('.acc').nth(1).click();ok('accent',ev('getComputedStyle(document.documentElement).getPropertyValue("--foam")').strip()=='#8FB3D1');pg.locator('.acc').nth(0).click()
+    pg.locator('.acc').nth(1).click();ok('accent',ev('getComputedStyle(document.documentElement).getPropertyValue("--foam")').strip()=='#1F8FDE');pg.locator('.acc').nth(0).click()
     pg.locator('.fsz',has_text='Larger').click();ok('text size',ev('S.p.fs')==2)
     ok('no overflow at larger text',ev('document.querySelector("#screen").scrollWidth<=document.querySelector("#screen").clientWidth+1'))
     nav(0);shot('today_larger');nav(3);pg.locator('.fsz',has_text='Default').click()
@@ -110,7 +110,7 @@ with sync_playwright() as p:
     backup=open(d.value.path(),encoding='utf-8').read();ok('json backup',json.loads(backup)['v']==4)
     ok('bad file rejected',ev('restoreText("{\\"habits\\":1}")') is False)
     evil=json.loads(backup);evil['habits'][0]['c']='"><img src=x onerror=window.pwn=1>';evil['habits'][0]['time']='"><img src=x onerror=window.pwn=1>'
-    ok('restore accepts and cleans',ev('s=>restoreText(s)',json.dumps(evil)) and ev('H(1).c')=='#6FB08F' and not ev('window.pwn'))
+    ok('restore accepts and cleans',ev('s=>restoreText(s)',json.dumps(evil)) and ev('H(1).c')=='#14A89B' and not ev('window.pwn'))
     ev('restoreText(%s)'%json.dumps(backup))
     # languages
     pg.locator('.chip',has_text='हिन्दी').click();ok('hindi applies',pg.locator('h1').inner_text()=='सेटिंग');shot('hi_settings')
