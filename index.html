@@ -104,9 +104,24 @@ nav{border:0;box-shadow:0 10px 30px #17495C26}
 @keyframes sway{50%{transform:rotate(1.8deg)}}@keyframes roll{50%{transform:translateX(24px)}}@keyframes bh{50%{transform:scale(1.025)}}
 .w1{animation:roll 9s ease-in-out infinite}.w2{animation:roll 7s ease-in-out infinite reverse}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#m.voy:not([hidden]){display:block}#m.voy{padding:0;overflow:hidden;background:#7FB9D8}#sea{width:100%;height:100%;display:block}
+.vt{position:absolute;left:30px;right:30px;top:11%;text-align:center}
+#vl{font:italic 500 38px/1.12 'Cormorant Garamond',Garamond,Georgia,serif;color:#143F55;animation:linger 4.2s both}
+#vl span{display:inline-block;animation:surface 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes surface{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+#m .vb{position:absolute;left:60px;right:60px;bottom:26px;width:auto;background:#FFF8E9;color:#17495C;margin:0}
+.row-on{display:block;width:100%;text-align:left;margin-top:14px;padding:6px 2px;font:italic 500 22px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:5px}
+.item .card.hab{background:none;box-shadow:none;border-radius:0;margin-top:0;padding:18px 70px 18px 2px;border-bottom:1px solid #17495C1c}
+.item .edit{right:0}
+.hero{margin:14px -22px 6px;width:calc(100% + 44px);height:220px;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(transparent,#000 18%,#000 80%,transparent);mask:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+.hero span{left:22px;bottom:44px}
+#screen>.card.row{background:none;box-shadow:none;padding:8px 0}
+nav{border-radius:99px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}nav button{border-radius:99px}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
+<script src="voyage.js"></script>
 <script>
 const K='tidemark.v1',COL=['#6FB08F','#7FB2CC','#E3B66B','#C99BB8'];
 const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -136,11 +151,11 @@ function streak(){let n=0;for(let i=0;i<365;i++){const d=ago(i);if(!due(d).lengt
 const welcome=()=>`<div class="rise"><h1>A brighter tide<br>is on its way.</h1><p class="sub">Change gently, one small wave at a time. A missed day is just a pause.</p><div class="welcome-art">${art(0)}</div></div>
 <div style="position:absolute;left:22px;right:22px;bottom:30px"><button class="btn" onclick="S.welcomed=true;save();go('today')">Begin gently</button></div>`;
 let mi=0;
-function moment(kind,i){S.mi=i??((S.mi??-1)+1)%ART.length;mi=S.mi;save();const a=ART[mi],e=$('#m');
+function moment(kind,i){cancelAnimationFrame(vr);$('#m').classList.remove('voy');S.mi=i??((S.mi??-1)+1)%ART.length;mi=S.mi;save();const a=ART[mi],e=$('#m');
 const head={open:'A little hope',back:'Welcome back',break:'Take a breath',see:'Hope moment'}[kind];
 e.innerHTML=`<div class="kick"><span>${head}</span><span>${mi+1} / ${ART.length}</span></div><div class="stage"><div class="frame">${art(mi)}</div></div><div class="kick" style="justify-content:center">${a[0]}</div><h2 style="margin-top:8px">${a[1]}</h2>${kind==='break'?'<div style="height:100px;display:grid;place-items:center"><div class="orb"></div></div><p class="sub" style="text-align:center">Breathe in as it grows, out as it settles.</p>':''}<button class="btn" id="mc" onclick="closeM()">${kind==='break'?'I feel ready':'Continue'}</button><button class="ghost" onclick="moment('${kind}',${(mi+1)%ART.length})">Show me another</button>`;
 e.hidden=false;e.scrollTop=0;$('#screen').inert=$('#nav').inert=true;$('#mc').focus({preventScroll:true})}
-function closeM(){$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
+function closeM(){cancelAnimationFrame(vr);$('#m').hidden=true;$('#screen').inert=$('#nav').inert=false}
 let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5&&S.welcomed){render(true);moment('back')}});
 const sched=h=>[h.freq==='Weekly'?'Weekly, '+new Date((h.created||'2026-01-05')+'T12:00').toLocaleDateString('en',{weekday:'long'}):h.freq,S.p.remind&&h.time].filter(Boolean).join(' · ');
 function today(){const now=new Date(),d=S.log[f(now)]||[],list=due(now),rest=S.habits.filter(h=>!list.includes(h)),t=list.length,n=doneOn(now),C=276.5,off=C*(1-(t?n/t:0));
@@ -150,6 +165,7 @@ const k=streak();
 const card=(h,i,on)=>`<div class="item rise" style="animation-delay:${.15+i*.07}s">${on?`<button class="card hab ${d.includes(h.id)?'done':''}" style="--c:${h.c};width:100%;text-align:left" onclick="toggleH(${h.id})" aria-pressed="${d.includes(h.id)}"><span class="chk"></span>`:`<div class="card hab" style="opacity:.65">`}<span class="grow"><div class="nm">${esc(h.name)}</div>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<div class="nt">${sched(h)}</div></span>${on?'</button>':'</div>'}<button class="edit" onclick="editH(${h.id})" aria-label="Edit ${esc(h.name)}">Edit</button></div>`;
 return`<h1 class="rise">${g}</h1><p class="sub">${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</p>
 <div class="card row rise" style="margin-top:20px;animation-delay:.1s"><svg width="104" height="104" viewBox="0 0 104 104" style="flex:none"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="var(--foam)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" opacity="${n?1:0}"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${n}/${t}</text></svg><div class="grow"><h2>${m}</h2>${S.p.streak?`<p class="sub">${k} day${k===1?'':'s'} in a row</p>`:''}</div></div>
+<button class="row-on" onclick="voyage()">Row for a quiet minute</button>
 <button class="hero rise" onclick="moment('break')" aria-label="Take a hope break">${art((new Date().getDate())%ART.length)}<span>Take a hope break</span></button>
 ${list.map((h,i)=>card(h,i,true)).join('')}
 ${rest.length?'<label style="margin-top:26px">Not due today</label>'+rest.map((h,i)=>card(h,i,false)).join(''):''}
@@ -182,5 +198,5 @@ return`<h1 class="rise">Settings</h1><p class="sub">Make it yours.</p>${T('remin
 <button class="ghost" style="margin-top:28px" onclick="reset()">${armed==='reset'?'Tap again to erase everything':'Reset demo data'}</button>`}
 function render(still){$('#screen').classList.toggle('still',!!still);const v={welcome,today,new:newh,progress,settings}[view];$('#screen').innerHTML=v();const nv=$('#nav');nv.hidden=view==='welcome';
 nv.innerHTML=[['today','Today'],['new','Add'],['progress','Progress'],['settings','Settings']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
-theme();render();moment('open',S.welcomed?undefined:0);
+theme();render();voyage();
 </script></body></html>
