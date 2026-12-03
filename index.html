@@ -189,6 +189,8 @@ nav svg{display:block;margin:0 auto 4px}
 .frame:after,.hero:after,.thumb:after,.welcome-art:after,#app:after{display:none}
 .petal{position:absolute;width:6px;height:8px;border-radius:60% 40% 60% 40%;background:#F8D93E;opacity:0;pointer-events:none;animation:petal linear infinite}
 @keyframes petal{15%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translate(-70px,120px) rotate(300deg)}}
+.hero,#screen .hero{height:auto!important;aspect-ratio:4/5}
+.stage .frame{border-radius:18px;overflow:hidden}.thumb{overflow:hidden}
 </style></head><body>
 <div id="app"><div id="toast" role="status"></div><div id="screen"></div><div id="m" role="dialog" aria-modal="true" aria-label="Hope moment" hidden></div><nav id="nav" hidden></nav></div>
 <script src="hope.js"></script>
