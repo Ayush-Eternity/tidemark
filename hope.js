@@ -1,49 +1,11 @@
-// Twelve hope moments, drawn as sunlit flat-poster scenes (layered shapes, soft grain, sea and light)
+// Hope moments: Ayush's paintings (made with Nano Banana). Motion lives in live.js
+// title, line, file, vertical focus when cropped, trimmed area of the original painting (motion is mapped on the original)
 const ART=[
-['First light','Today does not need yesterday’s permission.'],['Set sail','You can change direction with one small turn.'],
-['The lighthouse','Hard nights are real. So is the morning after them.'],['Golden branch','Growth is quiet until suddenly it is everywhere.'],
-['Soft heart','Speak to yourself the way you would to a friend.'],['Paper boat','Small and light still floats.'],
-['Lift','Let one heavy thought go. See how high you rise.'],['New leaf','You are allowed to begin again, as often as you need.'],
-['Night crossing','Even in the dark, you are still moving forward.'],['Kite weather','Hope likes a little wind.'],
-['The whole sky','Joy can be small: a breath, a window, a bit of blue.'],['Open water','A better chapter can start on an ordinary day.']];
-// the artwork is already vivid, so remove the extra saturation filter from design.css
-{const s=document.createElement('style');s.textContent='#app .frame svg,#app .hero svg,#app .thumb svg,#app .welcome-art svg{filter:none}';document.head.appendChild(s)}
-let UID=0;
-function art(i,small){
-const u='a'+(++UID);let seed=i*733+29;const rnd=(a,b=0)=>{seed=seed*16807%2147483647;return b+seed/2147483647*(a-b)};
-const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,L=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
-const sky=(a,b,c)=>`<defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="${c?.55:1}" stop-color="${b}"/>${c?`<stop offset="1" stop-color="${c}"/>`:''}</linearGradient><filter id="${u}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${i+3}"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .2  0 0 0 0 .32  .9 0 0 0 -.38"/></filter></defs><rect width="300" height="380" fill="url(#${u}s)"/>`;
-const grain=`<rect width="300" height="380" fill="#000" filter="url(#${u}g)" opacity=".38"/>`;
-const cloud=(x,y,s=1,c='#FFFFFF')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="w2">${P('M-24 16H84Q96 16 96 4Q96-8 80-8Q78-30 54-30Q40-30 32-18Q22-34-2-28Q-22-22-22-4Q-36-2-36 6Q-36 16-24 16Z',c)}${P('M-24 16H84Q96 16 96 4Q70 12-24 8Z','#CFE8F7','opacity=".7"')}</g></g>`;
-const sea=(y0,cols,gap=34)=>cols.map((c,k)=>{const y=y0+k*gap,a=rnd(14,8),s=rnd(30,-30),d=`M-60 ${y}C${20+s} ${y-a} ${80+s} ${y+a} ${150+s} ${y}S${280+s} ${y-a} 360 ${y+3}`;return`<g class="${k%2?'w2':'w1'}">${P(d+'V440H-60Z',c)}${L(d,'#FFFFFF',1.4,`transform="translate(0 7)" stroke-dasharray="${rnd(30,14)} ${rnd(70,30)}" opacity=".6" class="cur2"`)}</g>`}).join('');
-const sun=(x,y,r,c='#FFB400')=>C(x,y,r*1.9,'#FFE08A','opacity=".35" class="glow"')+C(x,y,r*1.4,'#FFD25E','opacity=".5"')+C(x,y,r,c);
-const heart=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M0 30C-42 4 -34 -28 -16 -26Q-4 -25 0 -13Q5 -26 18 -25C37 -23 40 6 0 30Z',c)}</g>`;
-const bird=(x,y,c='#0F3552')=>L(`M${x} ${y}q8-8 16 0q8-8 16 0`,c,2.2);
-const sparkle=(x,y,s,c='#FFFFFF')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="glow">${P('M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z',c)}</g></g>`;
-const m=[
-// 0 First light
-()=>sky('#6FC8F2','#FFEBB0','#FFD25E')+cloud(190,64,.8)+bird(64,96)+bird(96,70)+sun(150,214,54)+sea(228,['#8EDCF7','#42B6EF','#1F8FDE','#14A89B'],36)+L('M122 246h56M132 258h36M140 270h20','#FFE9A8',4,'opacity=".9"'),
-// 1 Set sail
-()=>sky('#8FD8F5','#EAF8FF')+sun(238,84,24)+cloud(30,70,.9)+cloud(150,140,.6)+sea(238,['#42B6EF','#1F8FDE','#14A89B'],40)+`<g transform="translate(0 4)"><g class="bob">${P('M92 252H208Q200 280 172 282H126Q102 276 92 252Z','#E8502C')}${L('M150 252V116','#0F3552',3)}${P('M156 124Q214 170 200 244H156Z','#FFFFFF')}${P('M146 150Q102 190 104 244H146Z','#FFE08A')}${P('M150 116l26 9-26 9Z','#FF6B4A')}</g></g>`+L('M96 286h108','#FFFFFF',3,'opacity=".7"'),
-// 2 The lighthouse
-()=>sky('#78CDF2','#FFE7B8','#FFC4A0')+sun(66,176,30,'#FF8A4C')+cloud(176,60,.8,'#FFF0E6')+bird(70,96)+sea(252,['#42B6EF','#1F8FDE','#14A89B'],34)+P('M116 312Q126 268 158 258Q200 252 232 266Q252 286 266 312Z','#5F7384')+P('M140 272Q172 260 210 264Q228 270 238 280Q190 274 140 272Z','#8FA5B2')+P('M170 262L178 152H206L214 262Z','#FFFFFF')+P('M175 196L209 196L211 214L173 214Z','#E8502C')+P('M171 234L213 234L214 252L170 252Z','#E8502C')+P('M174 148H210V155H174Z','#0F3552')+P('M180 128H204V148H180Z','#FFE08A')+P('M176 130L192 104L208 130Z','#E8502C')+C(192,176,4,'#0F3552')+P('M192 138L-20 98V178Z','#FFF3C0','opacity=".5" class="glow"'),
-// 3 Golden branch
-()=>sky('#6FC8F2','#C6EBFB')+cloud(10,300,.9)+L('M330 30C230 50 160 110 60 200','#2E7D4F',5)+`<g class="sway">${[...Array(10)].map((_,k)=>{const t=k/10,x=300-t*240,y=44+t*150;return L(`M${x} ${y}l${-16} 30M${x} ${y}l16 24`,'#2E7D4F',2.5)}).join('')}${[...Array(80)].map((_,k)=>{const t=k%26/26;return C(300-t*230+rnd(26,-26),50+t*148+rnd(30,-20),rnd(8,3.5),['#FFD21F','#FFB400','#FFE55C'][k%3])}).join('')}</g>`+sparkle(70,90,1.4)+sparkle(240,260,1,'#FFF6C0')+sparkle(150,300,1.2),
-// 4 Soft heart
-()=>sky('#8EDCF7','#FFEBB0','#FFC9B5')+cloud(200,60,.8)+cloud(10,110,.6)+C(150,140,120,'#FFD25E','opacity=".3" class="glow"')+`<g class="breath">${heart(150,126,3,'#FF6B4A')}</g>`+sea(250,['#42B6EF','#1F8FDE','#14A89B'],34)+L('M120 262h60M130 274h40M138 286h24','#FF9A80',4)+heart(64,60,.5,'#FFFFFF')+heart(244,196,.4,'#FFFFFF'),
-// 5 Paper boat
-()=>sky('#8FD8F5','#FFF3CF')+sun(66,92,26)+cloud(170,70,.9)+bird(210,150)+sea(232,['#8EDCF7','#42B6EF','#1F8FDE','#14A89B'],36)+`<g transform="translate(0 6)"><g class="bob">${P('M82 240H218L194 272H106Z','#FFB400')}${P('M150 126L204 236H150Z','#FFFFFF')}${P('M150 126L96 236H150Z','#FFE9B0')}${L('M150 126V236','#E3B25A',1.6)}</g></g>`+L('M100 280h100','#FFFFFF',3,'opacity=".7"'),
-// 6 Lift
-()=>sky('#6FC8F2','#D5F1FD')+cloud(190,300,.8)+cloud(10,200,.7)+P('M-10 300Q80 270 160 290T320 280V400H-10Z','#FFD21F')+P('M-10 336Q100 306 200 326T320 320V400H-10Z','#FFC107')+L('M30 330l-30 60M90 326l-50 70M150 330l-40 70','#7BBF4A',3,'opacity=".7"')+`<g class="bob">${P('M150 40C84 40 66 106 94 150Q122 184 136 200H164Q178 184 206 150C234 106 216 40 150 40Z','#FF6B4A')}${P('M150 40C116 54 112 140 138 200H162C188 140 184 54 150 40Z','#FFD25E')}${L('M136 200L140 214M164 200L160 214','#0F3552',1.6)}${P('M134 214H166L162 238H138Z','#B8733F')}</g>`+bird(40,90)+bird(216,260),
-// 7 New leaf
-()=>sky('#8FD8F5','#FFF3CF')+sun(232,92,28)+cloud(20,90,.8)+sea(206,['#42B6EF','#1F8FDE'],30)+L('M0 262Q80 250 160 262T300 258','#FFFFFF',3,'opacity=".8"')+P('M-10 270Q100 248 200 266T320 258V400H-10Z','#FFE3A3')+P('M-10 320Q110 296 210 314T320 306V400H-10Z','#F7CD7A')+L('M150 310C146 270 154 240 150 208','#2E7D4F',6)+`<g class="sway">${P('M150 244C112 252 84 226 82 192C122 188 150 212 150 244Z','#6CCB5F')}${P('M150 218C148 172 180 146 224 152C222 198 190 224 150 218Z','#2FA35A')}</g>`+sparkle(86,130,1.2,'#FFE08A'),
-// 8 Night crossing
-()=>sky('#0B2438','#1F5F8F','#2C86B8')+[...Array(24)].map(()=>C(rnd(300),rnd(200),rnd(2,.7),'#FFF3D6','class="glow"')).join('')+C(232,64,44,'#FFE9A8','opacity=".18" class="glow"')+C(232,64,24,'#FFE9A8')+C(242,58,22,'#0F3A5A')+P('M-10 236L60 176L110 220L170 156L240 226L310 182V270H-10Z','#10405F')+sea(244,['#1D6A9C','#165580','#0F4268'],36)+L('M214 262h40M222 274h24','#FFE9A8',3,'opacity=".7"')+`<g transform="translate(0 6)"><g class="bob">${C(150,254,30,'#FFD25E','opacity=".25" class="glow"')}${P('M104 266H196Q188 290 164 292H136Q112 288 104 266Z','#E8502C')}${P('M140 266Q142 240 150 240Q158 240 160 266Z','#0F2B40')}${C(150,234,6,'#0F2B40')}${C(176,256,8,'#FFD25E','class="glow"')}</g></g>`,
-// 9 Kite weather
-()=>sky('#6FC8F2','#C9ECFB')+cloud(14,70,.9)+cloud(190,200,.7)+P('M-10 300Q70 240 150 270T320 250V400H-10Z','#8CCB5E')+P('M-10 334Q100 284 200 314T320 304V400H-10Z','#4FB05A')+P('M-10 372Q120 336 320 354V400H-10Z','#2E9A57')+L('M192 170C170 230 140 290 118 306','#0F3552',1.3)+`<g class="bob">${P('M196 56L240 112L192 172L150 112Z','#FF6B4A')}${P('M196 56L192 172L150 112Z','#FFD25E')}${L('M196 56L192 172M150 112L240 112','#0F3552',1.2)}${L('M192 172C150 202 224 214 178 248','#0F3552',1.6)}${heart(176,226,.24,'#FF6B4A')}</g>`+C(118,292,5,'#0F3552')+P('M110 314Q118 296 126 314Z','#E8502C')+bird(50,150),
-// 10 The whole sky
-()=>sky('#6FC8F2','#D5F1FD')+sun(236,60,20)+cloud(20,70,.8)+P('M-10 168Q80 138 160 158T320 146V180H-10Z','#8CCB5E')+P('M-10 168H310V400H-10Z','#FFD21F')+[-4,-3,-2,-1,0,1,2,3,4].map(k=>L(`M${150+k*16} 170L${150+k*110} 400`,'#F2B705',3)).join('')+L('M150 170C138 210 192 240 170 286S120 340 150 400','#5FA84F',34)+L('M150 170C138 210 192 240 170 286S120 340 150 400','#F7F3E6',24)+C(228,236,30,'#8CCB5E')+C(214,226,18,'#A6DB78')+L('M228 266V292','#6B4A32',6)+P('M214 290Q240 296 270 290Q246 304 214 290Z','#3E7D3A','opacity=".5"')+`<g transform="translate(152 328) rotate(-14)">${P('M-12-22Q0-30 12-22V20Q0 28-12 20Z','#E8502C')}${P('M-8-10H8V6H-8Z','#7FD0F2')}</g>`,
-// 11 Open water
-()=>sky('#8EC9F5','#EBDDF8','#FFE3C8')+cloud(110,70,1)+cloud(200,130,.6,'#FFF3EA')+P('M-10 250L70 130L130 210L190 112L260 200L310 150V260H-10Z','#7C9BD6')+P('M190 112L168 148L190 140L210 150Z','#EAF2FF')+P('M70 130L52 160L72 152L90 164Z','#EAF2FF')+P('M-10 70Q70 100 94 262H-10Z','#B8684F')+P('M310 96Q252 124 238 262H310Z','#8F5A86')+sea(244,['#42B6EF','#1F8FDE','#14A89B'],34)+`<g transform="translate(0 4)"><g class="bob">${P('M96 276H214Q206 302 178 304H128Q104 298 96 276Z','#1F4E8C')}${P('M132 276Q134 242 148 242Q162 242 164 276Z','#E8502C')}${C(142,234,8,'#0F3552')}${C(166,238,8,'#FFB400')}${L('M190 272L264 240','#E8502C',4)}</g></g>`+L('M104 310h102','#FFFFFF',3,'opacity=".7"')
-][i];
-return`<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${ART[i][0]} artwork">${m()}${grain}</svg>`}
+['Paper boat','Small and light still floats.','paper-boat',0.55,[0.0000,0.0000,1.0000,1.0000]],
+['Heart island','Speak to yourself the way you would to a friend.','heart-island',0.65,[0.0781,0.0770,0.8464,0.8532]],
+['New leaf','You are allowed to begin again, as often as you need.','sprout',0.8,[0.0859,0.0654,0.8333,0.8590]],
+['Lift','Let one heavy thought go. See how high you rise.','balloon',0.26,[0.0859,0.0698,0.8307,0.8663]],
+['Golden branch','Growth is quiet until suddenly it is everywhere.','mimosa',0.45,[0.0807,0.0625,0.8385,0.8779]],
+['The lighthouse','Hard nights are real. So is the morning after them.','lighthouse',0.5,[0.0833,0.0828,0.8411,0.8445]]];
+const SRC=n=>(window.ART_DATA||{})[n]||`art/${n}.jpg`;
+const art=(i,small)=>`<img class="paint${small?'':' live'}" data-i="${i}" src="${SRC(ART[i][2])}" style="object-position:50% ${ART[i][3]*100}%" alt="${ART[i][0]}">`;

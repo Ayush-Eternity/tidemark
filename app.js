@@ -7,7 +7,9 @@ const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LOC={en:'en',hi:'hi-IN',es:'es'};
 const fd=(d,o)=>d.toLocaleDateString(LOC[LANG],o);
-const cap=i=>(CAP[LANG]||{})[i]||ART[i];
+// the six paintings reuse the translated lines of these earlier moments
+const OLD=[5,4,7,6,3,2];
+const cap=i=>(CAP[LANG]||{})[OLD[i]]||ART[i];
 // singular wording for a count of exactly 1, and the tide labels (key:[English, Hindi, Spanish])
 {const X={ph_ses1:['1 session','1 बार','1 sesión'],n_week1:['Once a week','हफ़्ते में 1 बार','1 vez por semana'],n_month1:['Once a month','महीने में 1 बार','1 vez al mes'],un1_pages:['page','पन्ना','página'],un1_glasses:['glass','गिलास','vaso'],un1_times:['time','बार','vez'],td_lo:['Low tide','भाटा','Marea baja'],td_mid:['The tide is rising','ज्वार चढ़ रहा है','La marea sube'],td_hi:['High tide','पूर्ण ज्वार','Marea alta']};for(const k in X){L.en[k]=X[k][0];L.hi[k]=X[k][1];L.es[k]=X[k][2]}}
 // ---- fixed lists ----
@@ -110,9 +112,9 @@ function amount(id,v){const h=H(id),a=num(v);if(a==='')return;if(!a){write(id,nu
 function setNote(id,v){const k=f(selD()),n=S.notes[k]=S.notes[k]||{};if(v)n[id]=v;else delete n[id];save()}
 function opt(id){OP=OP===id?0:id;render(true)}
 function pick(i){sel=i;OP=0;render(true)}
-function milestone(){const n=totalDays(),m=n>=30&&!S.ms.includes('w3')?'w3':n>=7&&!S.ms.includes('w1')?'w1':n>=1&&!S.ms.includes('first')?'first':'';if(!m)return false;S.ms.push(m);save();render(true);moment('ms',null,{art:{first:0,w1:5,w3:10}[m],kick:t('ms_k'),title:t('ms_'+m),line:t('ms_'+m+'_l')});return true}
+function milestone(){const n=totalDays(),m=n>=30&&!S.ms.includes('w3')?'w3':n>=7&&!S.ms.includes('w1')?'w1':n>=1&&!S.ms.includes('first')?'first':'';if(!m)return false;S.ms.push(m);save();render(true);moment('ms',null,{art:{first:2,w1:0,w3:3}[m],kick:t('ms_k'),title:t('ms_'+m),line:t('ms_'+m+'_l')});return true}
 // ---- habit actions ----
-function grad(id){const h=H(id);h.gr=f(new Date());if(!S.ms.includes('grad'))S.ms.push('grad');save();view='today';OP=0;render(true);moment('grad',null,{art:7,kick:t('gr_k'),title:hn(h),line:t('gr_l')})}
+function grad(id){const h=H(id);h.gr=f(new Date());if(!S.ms.includes('grad'))S.ms.push('grad');save();view='today';OP=0;render(true);moment('grad',null,{art:2,kick:t('gr_k'),title:hn(h),line:t('gr_l')})}
 function snooze(id){H(id).snz=f(ago(-14));save();render(true)}
 function endPause(list){const y=f(ago(1)),today=f(new Date());return list.map(p=>p[1]>=today?[p[0],y]:p).filter(p=>p[1]>=p[0])}
 function pause(n){const to=f(ago(1-n));S.pause=to;S.pauses=[...endPause(S.pauses),[f(new Date()),to]];save();go('today')}

@@ -11,7 +11,7 @@ A calm habit tracker. Self-initiated concept project (UI/UX design plus a workin
 - Progress counted only against planned days. No streaks.
 - English, Hindi and Spanish. Theme, accent, text size, reduced motion.
 - CSV export, JSON backup and restore, delete all.
-- Hope moments (`hope.js`) and the animated boat scene (`voyage.js`).
+- Hope moments: six paintings by Ayush (`hope.js`, `art/`) with gentle motion (`live.js`), and the animated boat scene (`voyage.js`).
 
 ## Limits
 - Data stays in the browser (localStorage). No backend, accounts or sync.
@@ -19,7 +19,7 @@ A calm habit tracker. Self-initiated concept project (UI/UX design plus a workin
 - Integrations are listed as "Coming later" only.
 
 ## Files
-`index.html`, `v4.css`, `app.js`, `i18n.js`, `i18n-v4.js`, `hope.js`, `voyage.js`, `voyage-v4.js`
+`index.html`, `v4.css`, `type.css`, `live.js`, `art/`, `app.js`, `i18n.js`, `i18n-v4.js`, `hope.js`, `voyage.js`, `voyage-v4.js`
 
 ## Test
 `python3 test.py` (needs Playwright). Set `SHOTS=<folder>` to save screenshots.
